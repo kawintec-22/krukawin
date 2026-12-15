@@ -1,3 +1,4 @@
+'use strict';
 /* =========================================================
    pages/admin-students.js — ข้อมูลพื้นฐานนักเรียน (หลังบ้านเท่านั้น)
    รูปนักเรียนย่อขนาดแล้วเก็บในเว็บ ไม่ส่งเข้า Google Drive ที่เปิดแชร์
@@ -31,7 +32,7 @@ let el=null,st={q:'',g:'',view:'table'};
 const list=()=>A.S.students.filter(s=>(!st.g||s.grade===st.g)&&A.match(s,st.q,['sid','first','last','nick','parent','phone','cid','room']))
   .sort((a,b)=>A.gi(a.grade)-A.gi(b.grade)||String(a.room||'').localeCompare(String(b.room||''),'th',{numeric:true})||(+a.no||999)-(+b.no||999));
 
-function open(id){const old=id?A.S.students.find(s=>s.id===id):null;
+function openStudent(id){const old=id?A.S.students.find(s=>s.id===id):null;
   A.openForm('f-students',{coll:'students',id,old:old||{},fields:A.schema.students.fields},id?'แก้ไขข้อมูลนักเรียน':'เพิ่มนักเรียน','บันทึก')}
 function detail(id,rec,acts){
   const s=rec||A.S.students.find(x=>x.id===id);if(!s)return;const sc=school();
@@ -44,14 +45,14 @@ function detail(id,rec,acts){
     ${hasLoc(s)?`<dt>บ้าน</dt><dd><a class="flink" href="${esc(A.mapLink(s.lat,s.lng))}" target="_blank" rel="noopener">เปิดใน Google Maps ↗</a>${sc?` · <a class="flink" href="https://www.google.com/maps/dir/?api=1&amp;origin=${sc.lat},${sc.lng}&amp;destination=${+s.lat},${+s.lng}" target="_blank" rel="noopener">นำทางจากโรงเรียน ↗</a>`:''}${dist!=null?` · ห่างโรงเรียน ${dist.toFixed(1)} กม. (เส้นตรง)`:''}</dd>`:''}</dl></div></div>
     <div class="dacts">${acts??`<button class="btn ghost" data-close>ปิด</button><button class="btn" data-edit-st="${esc(s.id)}">แก้ไข</button>`}</div>`);
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-edit-st]');if(b){const id=b.dataset.editSt;A.closeModal();open(id)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-edit-st]');if(b){const id=b.dataset.editSt;A.closeModal();openStudent(id)}});
 
 function table(L){return `<div class="panel"><div class="scroll"><table class="stack"><thead><tr><th>นักเรียน</th><th>เลขประจำตัว</th><th>ชั้น/ห้อง</th><th>เลขที่</th><th>ผู้ปกครอง</th><th>เบอร์โทร</th><th>บ้าน</th><th></th></tr></thead><tbody>${
   L.map(s=>`<tr><td><div class="who2">${pic(s)}<a href="#admin" data-view="${esc(s.id)}" style="font-weight:600">${esc(name(s))}</a></div></td><td>${esc(s.sid)}</td><td>${esc(s.grade)}${s.room?'/'+esc(s.room):''}</td><td>${esc(s.no)}</td><td>${esc(s.parent)}</td><td>${esc(s.phone)}</td>
    <td>${hasLoc(s)?`<a class="flink" href="${esc(A.mapLink(s.lat,s.lng))}" target="_blank" rel="noopener">แผนที่ ↗</a>`:'<span class="muted">—</span>'}</td>
    <td><div class="ract"><button data-ed="${esc(s.id)}">แก้ไข</button><button class="del" data-del="${esc(s.id)}">ลบ</button></div></td></tr>`).join('')||'<tr><td colspan="8" class="muted">ยังไม่มีข้อมูลนักเรียน กด “เพิ่มนักเรียน” เพื่อเริ่ม</td></tr>'}</tbody></table></div></div>`}
 function cards(L){return `<div class="scards">${L.map(s=>`<button class="scard" data-view="${esc(s.id)}" data-rv><div class="pic">${s.photoId?`<img src="${esc(A.blob(s.photoId))}" alt="" loading="lazy">`:esc(ini(s))}</div><div class="in"><h4>${esc(name(s))}</h4><p class="muted" style="margin:2px 0 0">${esc(s.grade)}${s.room?'/'+esc(s.room):''}${s.no?' · เลขที่ '+esc(s.no):''}${s.nick?' · '+esc(s.nick):''}</p></div></button>`).join('')||'<div class="empty">ยังไม่มีข้อมูลนักเรียน</div>'}</div>`}
-function map(L){
+function mapView(L){
   const P=L.filter(hasLoc);let c=school(),note='';
   if(!c&&P.length){c={lat:P.reduce((t,s)=>t+s.lat,0)/P.length,lng:P.reduce((t,s)=>t+s.lng,0)/P.length};note='ยังไม่ได้ตั้งพิกัดโรงเรียน (แท็บ ตั้งค่า) จุดกลางแผนภาพจึงเป็นค่าเฉลี่ยของบ้านทุกหลัง'}
   if(!P.length)return `<div class="panel"><div class="empty">ยังไม่มีนักเรียนที่ปักหมุดบ้าน — กด “แก้ไข” แล้ววางพิกัดในช่อง “พิกัดบ้าน”</div></div>`;
@@ -72,7 +73,7 @@ function draw(){
   el.querySelectorAll('[data-vw]').forEach(b=>b.classList.toggle('on',b.dataset.vw===st.view));
   queue();
   const body=el.querySelector('[data-body]');
-  body.innerHTML=st.view==='cards'?cards(L):st.view==='map'?map(L):table(L);
+  body.innerHTML=st.view==='cards'?cards(L):st.view==='map'?mapView(L):table(L);
   A.fx.reveal(body);
 }
 async function backup(btn){
@@ -123,8 +124,8 @@ A.adminTab('students',{label:'นักเรียน',count:()=>A.S.students.l
         if(!t.classList.contains('arm')){t.classList.add('arm');t.textContent='ยืนยันลบ?';setTimeout(()=>{t.classList.remove('arm');t.textContent='ลบ'},3500);return}
         t.disabled=true;try{await A.db.collection('intake').doc(t.dataset.idel).delete();A.toast('ลบคำขอแล้ว')}catch(err){A.toast(A.errText(err));t.disabled=false}}
       else if(t.dataset.vw){st.view=t.dataset.vw;draw()}
-      else if(t.dataset.add!==undefined)open(null);
-      else if(t.dataset.ed)open(t.dataset.ed);
+      else if(t.dataset.add!==undefined)openStudent(null);
+      else if(t.dataset.ed)openStudent(t.dataset.ed);
       else if(t.dataset.csv!==undefined)A.copyCSV('students');
       else if(t.dataset.bk!==undefined)backup(t);
       else if(t.dataset.del){

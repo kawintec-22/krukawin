@@ -1,3 +1,4 @@
+'use strict';
 /* =========================================================
    app.js — เริ่มทำงาน: สร้างเมนู เปลี่ยนหน้า และโหลดข้อมูล
    ========================================================= */
@@ -8,7 +9,7 @@ let cur=null,curId='';
 function buildNav(){
   $('#nav').innerHTML=A.order.filter(id=>A.pages[id].nav).map(id=>`<a href="#${id}" data-r="${id}">${esc(A.pages[id].label)}</a>`).join('');
 }
-function chrome(){
+function paintChrome(){
   const p=A.S.profile;
   $('#brand').textContent=p.name||'ห้องเรียนออนไลน์';$('#brandSub').textContent=p.school||'';
   $('#fName').textContent=p.name||'ห้องเรียนออนไลน์';
@@ -30,7 +31,7 @@ function route(){
 }
 let raf=0;
 A.onData(()=>{});
-const refresh=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{chrome();if(cur){try{cur.update?.()}catch(e){console.error(e)}A.fx.all($('#app'))}})};
+const refresh=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{paintChrome();if(cur){try{cur.update?.()}catch(e){console.error(e)}A.fx.all($('#app'))}})};
 A.refresh=refresh;
 /* ปุ่มเข้าสู่ระบบ / ออกจากระบบ */
 function authButton(){
