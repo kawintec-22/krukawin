@@ -70,10 +70,12 @@ A.adminTab('overview',{label:'ภาพรวม',
     box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tab=b.dataset.go;renderTab();setTimeout(()=>$('[data-add]',root)?.click(),60)}});
     this.drive();this.update()},
   async drive(){const el=this.box.querySelector('[data-drive]');
-    if(!A.mcp){el.innerHTML='<i class="bad"></i>หน้านี้ยังใช้ Google Drive ไม่ได้ (ต้องเปิดผ่าน claude.ai)';return}
+    if(!A.mcp){el.innerHTML='<i class="bad"></i>ยังใช้ Google Drive ไม่ได้';return}
     try{const r=await A.mcp.listTools('Google Drive'),s=r.servers?.[0];
-      if(!s){el.innerHTML='<i class="bad"></i>บัญชีนี้ยังไม่ได้เชื่อม Google Drive — เชื่อมได้ที่ claude.ai › ตั้งค่า › Connectors';return}
-      el.innerHTML=s.authStatus==='needs_reauth'?'<i class="bad"></i>ต้องเชื่อม Google Drive ใหม่ที่ claude.ai › ตั้งค่า › Connectors':'<i class="ok"></i>พร้อมอัปโหลดเข้า Google Drive (ครั้งแรกจะมีหน้าต่างขออนุญาต)';
+      if(!s){el.innerHTML='<i class="bad"></i>ยังไม่ได้ตั้งค่า GOOGLE_CLIENT_ID ใน js/firebase-config.js';return}
+      if(FB.driveConnected()){el.innerHTML='<i class="ok"></i>เชื่อม Google Drive แล้ว พร้อมอัปโหลด';return}
+      el.innerHTML='<i></i>ยังไม่ได้อนุญาตในรอบนี้ <button class="btn sm" data-drive-go>เชื่อม Google Drive</button>';
+      el.querySelector('[data-drive-go]').onclick=()=>FB.connectDrive().then(()=>{A.toast('เชื่อม Google Drive แล้ว');this.drive()},e=>A.toast(A.errText(e)));
     }catch(e){el.innerHTML='<i class="bad"></i>'+esc(A.errText(e))}},
   update(){const b=this.box;if(!b)return;
     const K=[['students','นักเรียน','#2d4bff'],['intake','รอครูตรวจ','#ff6b4a',A.S.intake.filter(r=>r.status!=='approved').length],['sheets','ใบงาน','#7b4dff'],['works','ผลงาน','#ffb020'],['research','งานวิจัย','#00a88f']];
@@ -108,6 +110,7 @@ A.adminTab('settings',{label:'ตั้งค่า',
       <p class="err" data-pe></p><button class="btn" type="submit">เปลี่ยนรหัสผ่าน</button></form></div>
     <div class="panel"><h3>โฟลเดอร์ Google Drive</h3><div data-fd></div></div>
     <div class="panel" data-loc></div>
+    <div class="panel"><h3>นำเข้าข้อมูลจากเว็บเดิม</h3><p class="muted">นำข้อมูลครู ผลงาน ใบงาน งานวิจัย และลิงก์แบบจำลองจากเว็บบน claude.ai เข้ามา (ไม่ทับรายการที่มีอยู่แล้ว)</p><button class="btn ghost" data-import>นำเข้าข้อมูลเริ่มต้น</button></div>
     <div class="panel"><h3>สำรองข้อมูล</h3><p class="muted">คัดลอกข้อมูลเป็น CSV ไปวางใน Excel หรือ Google Sheets ได้</p><div style="display:flex;gap:8px;flex-wrap:wrap">${['students','sheets','works','research'].map(c=>`<button class="btn sm ghost" data-csv="${c}">คัดลอก ${esc(A.adminTabs[c]?.label||c)}</button>`).join('')}</div></div>`;
     box.querySelector('[data-pw]').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,pe=box.querySelector('[data-pe]'),c=A.S.config;pe.textContent='';
       if(await sha(c.salt+':'+f.cur.value)!==c.passHash){pe.textContent='รหัสผ่านปัจจุบันไม่ถูกต้อง';return}
@@ -115,9 +118,13 @@ A.adminTab('settings',{label:'ตั้งค่า',
       if(f.n1.value!==f.n2.value){pe.textContent='รหัสผ่านใหม่สองช่องไม่ตรงกัน';return}
       const salt=crypto.getRandomValues(new Uint32Array(4)).join('-'),h=await sha(salt+':'+f.n1.value);
       try{await A.db.doc('admin/config').set({...strip(c),salt,passHash:h});setOK(h);f.reset();A.toast('เปลี่ยนรหัสผ่านแล้ว')}catch(err){pe.textContent=A.errText(err)}});
-    box.addEventListener('click',e=>{const b=e.target.closest('[data-csv],[data-mkdir]');if(!b)return;
-      if(b.dataset.csv)A.copyCSV(b.dataset.csv);else this.mkdir(b)});
+    box.addEventListener('click',e=>{const b=e.target.closest('[data-csv],[data-mkdir],[data-import]');if(!b)return;
+      if(b.dataset.csv)A.copyCSV(b.dataset.csv);else if(b.dataset.import!==undefined)this.importStarter(b);else this.mkdir(b)});
     this.update()},
+  async importStarter(b){b.disabled=true;const t=b.textContent;b.textContent='กำลังนำเข้า…';
+    try{const r=await fetch('data/starter.json',{cache:'no-store'});const L=await r.json();let n=0;
+      for(const {path,data} of L){const ref=A.db.doc(path);const s=await ref.get();if(!s.exists){await ref.set(data);n++}}
+      A.toast(`นำเข้าแล้ว ${n} รายการ`);b.textContent='นำเข้าแล้ว'}catch(e){A.toast(A.errText(e));b.disabled=false;b.textContent=t}},
   async mkdir(b){b.disabled=true;b.textContent='กำลังสร้าง…';
     try{const mk=async(t,p)=>{const r=await A.mcp.callTool('Google Drive','create_file',{title:t,contentMimeType:'application/vnd.google-apps.folder',...(p?{parentId:p}:{})});return r.payload};
       const root=await mk('ห้องเรียนออนไลน์ (ไฟล์เว็บไซต์)');const F={root:root.id,rootUrl:root.viewUrl};
@@ -148,7 +155,10 @@ function render(){
   if(st!=='app'&&root.dataset.st===st)return;          // อย่าล้างช่องรหัสผ่านที่กำลังพิมพ์
   root.dataset.st=st;
   if(st==='wait'){root.innerHTML=gate('กำลังตรวจสอบสิทธิ์','รอสักครู่…');return}
-  if(st==='deny'){root.innerHTML=gate('สำหรับผู้ดูแลเท่านั้น','บัญชี Claude นี้ไม่มีสิทธิ์ผู้ดูแลเว็บ หากคุณเป็นครู ให้เจ้าของเว็บแชร์สิทธิ์ “ผู้แก้ไข” ให้ก่อน');return}
+  if(st==='deny'){const u=window.FB?.user;
+    root.innerHTML=u?gate('สำหรับผู้ดูแลเท่านั้น',`บัญชี ${esc(u.email||'')} ไม่ใช่ผู้ดูแลเว็บ ให้ออกจากระบบแล้วเข้าด้วยบัญชี Google ของครู`,'<button class="btn" data-signout>ออกจากระบบ</button>')
+      :gate('เข้าสู่หลังบ้าน','เข้าสู่ระบบด้วยบัญชี Google ของครูก่อน','<button class="btn" data-signin>เข้าสู่ระบบด้วย Google</button>');
+    root.querySelector('[data-signin]')?.addEventListener('click',()=>A.signIn());root.querySelector('[data-signout]')?.addEventListener('click',()=>FB.signOut());return}
   if(st==='setup'){root.innerHTML=gate('ตั้งรหัสผ่านผู้ดูแล','ครั้งแรก: ตั้งรหัสผ่านสำหรับเข้าหลังบ้าน (อย่างน้อย 6 ตัว)',`<form data-setpw><input type="password" name="p1" placeholder="รหัสผ่านใหม่" autocomplete="new-password" required><input type="password" name="p2" placeholder="พิมพ์อีกครั้ง" autocomplete="new-password" required><p class="err"></p><button class="btn" type="submit">ตั้งรหัสผ่านและเข้าหลังบ้าน</button></form>`);bindGate();return}
   if(st==='login'){root.innerHTML=gate('เข้าสู่หลังบ้าน','กรอกรหัสผ่านผู้ดูแล',`<form data-login><input type="password" name="p" placeholder="รหัสผ่าน" autocomplete="current-password" required><p class="err"></p><button class="btn" type="submit">เข้าสู่ระบบ</button></form>`);bindGate();return}
   if(!root.querySelector('.adm')){

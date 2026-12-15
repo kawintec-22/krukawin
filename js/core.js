@@ -27,7 +27,7 @@ A.gi=g=>{const i=A.GRADES.indexOf(g);return i<0?99:i};
 /* ---------- ตัวช่วย ---------- */
 A.fmtDate=d=>{if(!d)return'';const[y,m,dd]=String(d).split('-').map(Number);if(!y||!m||!dd)return esc(d);return new Date(y,m-1,dd).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})};
 A.isHttps=u=>typeof u==='string'&&/^https:\/\//i.test(u);
-A.blob=id=>id?'/_blob/'+encodeURIComponent(id):'';
+A.blob=id=>!id?'':String(id).startsWith('data:image/')?String(id):'/_blob/'+encodeURIComponent(id);
 A.href=r=>A.isHttps(r.driveLink)?r.driveLink:r.fileId?A.blob(r.fileId):A.isHttps(r.link)?r.link:'';
 A.thumb=r=>r.thumbId?A.blob(r.thumbId):(r.fileId&&String(r.fileType||'').startsWith('image/'))?A.blob(r.fileId):'';
 A.pub=c=>A.S[c].filter(r=>r.pub!==false);
@@ -133,7 +133,7 @@ A.save=async o=>{
     if(d.driveId&&d.driveId!==old.driveId){A.fx.confetti();A.toast(d.shared===false?'บันทึกแล้ว แต่ตั้งค่าแชร์ไฟล์ใน Drive ไม่สำเร็จ':'อัปโหลดเข้า Google Drive และบันทึกแล้ว')}
     else A.toast('บันทึกแล้ว');
     return true;
-  }catch(e){console.error(e);err.textContent=(e?.code==='invalid_argument'&&o.denied)?o.denied:A.errText(e);return false}
+  }catch(e){console.error(e);err.textContent=((e?.code==='invalid_argument'||e?.code==='permission-denied')&&o.denied)?o.denied:A.errText(e);return false}
   finally{btn.disabled=false;btn.textContent=bt;if(busy)busy.hidden=true}
 };
 A.formHTML=(title,F,v,submit='บันทึก',cancel=true)=>`<form data-form>${title?`<h3>${esc(title)}</h3>`:''}${A.fields(F,v)}
@@ -141,10 +141,15 @@ A.formHTML=(title,F,v,submit='บันทึก',cancel=true)=>`<form data-form
   <div class="dacts">${cancel?'<button type="button" class="btn ghost" data-close>ยกเลิก</button>':''}<button class="btn" type="submit">${esc(submit)}</button></div></form>`;
 
 A.errText=e=>{const M={
-  needs_reauth:'การเชื่อมต่อ Google Drive หมดอายุ — เชื่อมใหม่ที่ claude.ai › ตั้งค่า › Connectors',
-  server_not_connected:'บัญชีนี้ยังไม่ได้เชื่อม Google Drive — เชื่อมได้ที่ claude.ai › ตั้งค่า › Connectors',
+  needs_reauth:'สิทธิ์เข้าถึง Google Drive หมดอายุ กดบันทึกอีกครั้งเพื่ออนุญาตใหม่',
+  server_not_connected:e?.message||'ยังไม่ได้ตั้งค่า Google Drive',
+  'permission-denied':'ไม่มีสิทธิ์บันทึก — เข้าสู่ระบบด้วยบัญชี Google ของผู้ดูแล',
+  'unauthenticated':'กรุณาเข้าสู่ระบบด้วย Google ก่อน',
+  'resource-exhausted':'โควตาฟรีของ Firebase วันนี้เต็มแล้ว ลองใหม่พรุ่งนี้',
+  'unavailable':'เชื่อมต่อฐานข้อมูลไม่ได้ ตรวจสอบอินเทอร์เน็ต',
+  too_large:e?.message,
   selection_required:'มี Google Drive หลายบัญชี กรุณาเลือกบัญชีในหน้าต่างที่ขึ้นมา',
-  approval_required:'ต้องกด “อนุญาต” ให้เว็บนี้ใช้ Google Drive ก่อน แล้วกดบันทึกอีกครั้ง',
+  approval_required:'ต้องกด “อนุญาต” ในหน้าต่างของ Google ก่อน (ถ้าหน้าต่างไม่ขึ้น ให้อนุญาตป๊อปอัปของเว็บนี้ หรือกด “เชื่อม Google Drive” ในหลังบ้าน) แล้วกดบันทึกอีกครั้ง',
   not_in_manifest:'ยังไม่ได้อนุญาตให้หน้านี้ใช้ Google Drive',
   blocked_by_policy:'ใช้ Google Drive จากหน้านี้ไม่ได้ในบัญชีนี้',
   server_unavailable:'Google Drive ไม่ตอบสนอง ไฟล์อาจอัปโหลดไปแล้ว — ตรวจในโฟลเดอร์ Drive ก่อนลองใหม่',
@@ -152,7 +157,7 @@ A.errText=e=>{const M={
   response_too_large:'Drive ตอบกลับข้อมูลมากเกินไป ไฟล์อาจอัปโหลดไปแล้ว',
   tool_error:'Google Drive ไม่รับไฟล์นี้: '+(e?.message||''),
   bad_request:'ส่งไฟล์นี้ไม่ได้ (ใหญ่เกินไป หรือชนิดไฟล์ไม่รองรับ)',
-  capability_disabled:'อุปกรณ์นี้ส่งไฟล์ไป Drive ไม่ได้ ลองเปิดเว็บผ่าน claude.ai บนคอมพิวเตอร์',
+  capability_disabled:'อุปกรณ์นี้ส่งไฟล์ไป Drive ไม่ได้ ลองใช้คอมพิวเตอร์',
   invalid_argument:'ไม่มีสิทธิ์บันทึก หรือข้อมูลไม่ถูกต้อง',
   quota_exceeded:'พื้นที่เก็บข้อมูลของเว็บเต็ม',
   held_export:e?.message||'ใช้ Google Drive จากหน้านี้ไม่ได้'};
@@ -164,12 +169,12 @@ const toB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res
 A.drive={
   server:'Google Drive', fileArgs:undefined,
   async upload(file,folderKey,step=()=>{}){
-    if(!A.mcp)throw new Error('ยังเชื่อม Google Drive จากหน้านี้ไม่ได้ (ต้องเปิดผ่าน claude.ai ด้วยบัญชีครู)');
+    if(!A.mcp)throw new Error('ยังเชื่อม Google Drive ไม่ได้ (ตรวจค่าใน js/firebase-config.js)');
     if(this.fileArgs===undefined){try{this.fileArgs=!!(await A.mcp.listTools()).fileArgs}catch{this.fileArgs=false}}
     const type=file.type||'application/octet-stream';
     let content;
     if(this.fileArgs){
-      if(file.size>16*MB)throw new Error('ไฟล์ใหญ่เกิน 16 MB — ย่อไฟล์ หรืออัปโหลดเองใน Drive แล้วใส่ลิงก์แทน');
+      if(file.size>50*MB)throw new Error('ไฟล์ใหญ่เกิน 50 MB — ย่อไฟล์ หรืออัปโหลดเองใน Drive แล้วใส่ลิงก์แทน');
       const ext=(file.name.match(/\.[A-Za-z0-9]{1,8}$/)||[''])[0].toLowerCase();
       content={$file:{data:file,name:'upload'+ext,type}};
     }else{

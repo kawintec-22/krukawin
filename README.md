@@ -11,8 +11,16 @@
 - `pages/*.js` — หน้าละไฟล์ (หน้าแรก, ผลงาน, ใบงาน, ข้อมูลนักเรียน, งานวิจัย, ห้องทดลอง, หลังบ้าน)
 - `sims/*.js` — แบบจำลองในห้องทดลอง ไฟล์ละตัว
 
-## หมายเหตุ
-โค้ดนี้ทำงานบน Claude artifact ซึ่งให้ฐานข้อมูล (`db`), ที่เก็บรูป (`assets`),
-ข้อมูลผู้ใช้ (`user`) และการเชื่อม Google Drive (`mcp`) ผ่าน `window.claude`
-ถ้าเปิดไฟล์นี้จากที่อื่น หน้าเว็บจะแสดงได้แต่จะไม่มีข้อมูล
-ข้อมูลนักเรียนและไฟล์ไม่ได้อยู่ใน repository นี้
+- `js/firebase-config.js` — ค่าตั้ง Firebase, อีเมลผู้ดูแล, Google Client ID
+- `js/firebase-adapter.js` — เชื่อมเว็บกับ Firestore, ล็อกอิน Google และ Google Drive API
+- `firestore.rules` — กฎความปลอดภัยของฐานข้อมูล (วางใน Firebase Console)
+- `data/starter.json` — ข้อมูลเริ่มต้นจากเว็บเดิม (ไม่มีข้อมูลนักเรียน)
+
+## การตั้งค่า
+ดูขั้นตอนใน [FIREBASE_SETUP.md](FIREBASE_SETUP.md)
+
+## ระบบที่ใช้
+- ฝากเว็บ: GitHub Pages (deploy อัตโนมัติเมื่อ push เข้า `main`)
+- ฐานข้อมูลและล็อกอิน: Firebase (Cloud Firestore + Authentication ด้วย Google) แพ็กเกจฟรี
+- ไฟล์ใบงาน ผลงาน งานวิจัย: Google Drive ของครู (สิทธิ์ drive.file)
+- รูปนักเรียนและรูปครู: ย่อขนาดแล้วเก็บใน Firestore (ไม่ใช้ Firebase Storage)

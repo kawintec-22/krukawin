@@ -1,0 +1,267 @@
+[
+ {
+  "path": "site/profile",
+  "data": {
+   "name": "ครูกวิน จิตศักดิ์",
+   "school": "โรงเรียนบ้านโนนรังวิทยาคาร",
+   "role": "",
+   "subject": "",
+   "bio": "",
+   "email": "",
+   "tel": "",
+   "sample": false,
+   "at": 1797232000000
+  }
+ },
+ {
+  "path": "works/3ut5b3ymbz4dl4o1l4cg",
+  "data": {
+   "at": 1797301816825,
+   "cat": "เกียรติบัตร",
+   "date": "2026-12-11",
+   "desc": "",
+   "issuer": "สพฐ",
+   "link": "https://drive.google.com/file/d/1JxzD3r-f2aCIjbvhgPosdJd8ytkaWNS2/view?usp=sharing",
+   "pub": true,
+   "sample": false,
+   "title": "ทดสอบ",
+   "upd": 1797301816825
+  }
+ },
+ {
+  "path": "works/w1",
+  "data": {
+   "at": 1797232000001,
+   "cat": "เกียรติบัตร",
+   "date": "2026-01-16",
+   "desc": "ได้รับการคัดเลือกเนื่องในวันครู",
+   "issuer": "สำนักงานเขตพื้นที่การศึกษา",
+   "pub": true,
+   "sample": true,
+   "title": "ครูดีในดวงใจ ประจำปี 2568"
+  }
+ },
+ {
+  "path": "works/w2",
+  "data": {
+   "at": 1797232000002,
+   "cat": "รางวัล / ผลงานดีเด่น",
+   "date": "2025-12-05",
+   "desc": "ชุดเกมบัตรคำเศษส่วนสำหรับชั้น ป.4",
+   "issuer": "งานศิลปหัตถกรรมนักเรียน",
+   "pub": true,
+   "sample": true,
+   "title": "รางวัลเหรียญทอง สื่อนวัตกรรมการสอนคณิตศาสตร์"
+  }
+ },
+ {
+  "path": "works/w3",
+  "data": {
+   "at": 1797232000003,
+   "cat": "เกียรติบัตร",
+   "date": "2025-10-20",
+   "desc": "หลักสูตร 20 ชั่วโมง",
+   "issuer": "สถาบันพัฒนาครู",
+   "pub": true,
+   "sample": true,
+   "title": "ผ่านการอบรมการจัดการเรียนรู้เชิงรุก (Active Learning)"
+  }
+ },
+ {
+  "path": "works/w4",
+  "data": {
+   "at": 1797232000004,
+   "cat": "ไฟล์งาน / เอกสาร",
+   "date": "2025-09-30",
+   "desc": "การพัฒนาทักษะการคูณด้วยแบบฝึกเสริม",
+   "issuer": "โรงเรียนบ้านโนนรังวิทยาคาร",
+   "pub": true,
+   "sample": true,
+   "title": "รายงานการวิจัยในชั้นเรียน ภาคเรียนที่ 1"
+  }
+ },
+ {
+  "path": "sheets/s1",
+  "data": {
+   "title": "ใบงานการบวกเลขไม่เกิน 20",
+   "subject": "คณิตศาสตร์",
+   "grade": "ป.1",
+   "unit": "การบวกลบ",
+   "desc": "",
+   "pub": true,
+   "sample": true,
+   "at": 1797232000005
+  }
+ },
+ {
+  "path": "sheets/s2",
+  "data": {
+   "title": "ใบงานสูตรคูณแม่ 2–5",
+   "subject": "คณิตศาสตร์",
+   "grade": "ป.2",
+   "unit": "การคูณ",
+   "desc": "",
+   "pub": true,
+   "sample": true,
+   "at": 1797232000006
+  }
+ },
+ {
+  "path": "sheets/s3",
+  "data": {
+   "title": "ใบงานเศษส่วนอย่างง่าย",
+   "subject": "คณิตศาสตร์",
+   "grade": "ป.4",
+   "unit": "เศษส่วน",
+   "desc": "ระบายสีภาพแทนเศษส่วน",
+   "pub": true,
+   "sample": true,
+   "at": 1797232000007
+  }
+ },
+ {
+  "path": "sheets/s4",
+  "data": {
+   "title": "ใบงานคำควบกล้ำ ร ล ว",
+   "subject": "ภาษาไทย",
+   "grade": "ป.2",
+   "unit": "หลักภาษา",
+   "desc": "",
+   "pub": true,
+   "sample": true,
+   "at": 1797232000008
+  }
+ },
+ {
+  "path": "sheets/s5",
+  "data": {
+   "title": "ใบงานส่วนประกอบของพืช",
+   "subject": "วิทยาศาสตร์และเทคโนโลยี",
+   "grade": "ป.3",
+   "unit": "สิ่งมีชีวิต",
+   "desc": "",
+   "pub": true,
+   "sample": true,
+   "at": 1797232000009
+  }
+ },
+ {
+  "path": "sheets/s6",
+  "data": {
+   "title": "Worksheet: My Family",
+   "subject": "ภาษาอังกฤษ",
+   "grade": "ป.1",
+   "unit": "Unit 2",
+   "desc": "",
+   "pub": true,
+   "sample": true,
+   "at": 1797232000010
+  }
+ },
+ {
+  "path": "sheets/s7",
+  "data": {
+   "title": "ใบงานสมการเชิงเส้นตัวแปรเดียว",
+   "subject": "คณิตศาสตร์",
+   "grade": "ม.1",
+   "unit": "สมการ",
+   "desc": "",
+   "pub": true,
+   "sample": true,
+   "at": 1797232000011
+  }
+ },
+ {
+  "path": "sheets/s8",
+  "data": {
+   "title": "ใบงานภูมิภาคของประเทศไทย",
+   "subject": "สังคมศึกษา",
+   "grade": "ป.4",
+   "unit": "ภูมิศาสตร์",
+   "desc": "",
+   "pub": true,
+   "sample": true,
+   "at": 1797232000012
+  }
+ },
+ {
+  "path": "research/r1",
+  "data": {
+   "at": 1797232000024,
+   "grade": "ป.4",
+   "method": "ทดสอบก่อนเรียน ฝึกด้วยเกม 15 นาทีต่อคาบ 4 สัปดาห์ แล้วทดสอบหลังเรียน",
+   "objective": "เพื่อพัฒนาความแม่นยำในการคูณ ให้นักเรียนผ่านเกณฑ์ร้อยละ 80",
+   "problem": "นักเรียนส่วนหนึ่งยังท่องสูตรคูณแม่ 6–9 ไม่คล่อง ทำให้คิดโจทย์ช้า",
+   "pub": true,
+   "result": "",
+   "sample": true,
+   "status": "เก็บข้อมูล",
+   "subject": "คณิตศาสตร์",
+   "target": "นักเรียนชั้น ป.4/2 จำนวน 30 คน",
+   "term": "2",
+   "title": "การพัฒนาทักษะการคูณของนักเรียนชั้น ป.4 ด้วยเกมบัตรคำ",
+   "tool": "เกมบัตรคำสูตรคูณ 20 ชุด และแบบทดสอบก่อน–หลังเรียน",
+   "year": 2569
+  }
+ },
+ {
+  "path": "research/r2",
+  "data": {
+   "at": 1797232000025,
+   "grade": "ป.2",
+   "method": "ฝึกอ่านวันละ 10 นาที เป็นเวลา 3 สัปดาห์",
+   "objective": "เพื่อให้นักเรียนอ่านคำควบกล้ำได้ถูกต้อง",
+   "problem": "นักเรียนอ่านคำควบกล้ำ ร ล ว ไม่ถูกต้อง",
+   "pub": true,
+   "result": "คะแนนหลังเรียนเฉลี่ยสูงกว่าก่อนเรียน (ตัวเลขตัวอย่าง: 52% เป็น 84%)",
+   "sample": true,
+   "status": "เสร็จสมบูรณ์",
+   "subject": "ภาษาไทย",
+   "target": "นักเรียนชั้น ป.2 จำนวน 12 คน",
+   "term": "1",
+   "title": "การแก้ปัญหาการอ่านคำควบกล้ำด้วยแบบฝึกเสริมทักษะ",
+   "tool": "แบบฝึกเสริมทักษะ 5 ชุด",
+   "year": 2568
+  }
+ },
+ {
+  "path": "labs/8eh92k2r8ez0cmzp87vk",
+  "data": {
+   "at": 1797255649861,
+   "desc": "ไว้ฝึกซ้อมแข่งขัน",
+   "grade": "ป.6",
+   "link": "https://claude.ai/artifact/FJs6EooAgSGj8JqKrMWVcD",
+   "pub": true,
+   "sample": false,
+   "subject": "วิทยาศาสตร์และเทคโนโลยี",
+   "title": "แบบจำลองหุ่นยนต์เจ้าความเร็ว",
+   "upd": 1797255649861
+  }
+ },
+ {
+  "path": "labs/l1",
+  "data": {
+   "at": 1797232000026,
+   "desc": "เล่นสร้างเศษส่วนด้วยภาพ ฝึกจับคู่เศษส่วนที่เท่ากัน",
+   "grade": "ป.3",
+   "link": "https://phet.colorado.edu/en/simulations/fractions-intro",
+   "pub": true,
+   "sample": true,
+   "subject": "คณิตศาสตร์",
+   "title": "PhET: Fraction Intro"
+  }
+ },
+ {
+  "path": "labs/l2",
+  "data": {
+   "at": 1797232000027,
+   "desc": "ต่อวงจรไฟฟ้าเสมือนจริง สังเกตกระแสไฟฟ้าและความต้านทาน",
+   "grade": "ม.3",
+   "link": "https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc",
+   "pub": true,
+   "sample": true,
+   "subject": "วิทยาศาสตร์และเทคโนโลยี",
+   "title": "PhET: Circuit Construction Kit"
+  }
+ }
+]

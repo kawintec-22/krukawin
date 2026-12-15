@@ -22,15 +22,15 @@ function subscribe(){
 function body(){
   const b=root.querySelector('[data-body]');
   if(A.canEdit===null&&!A.db)return ['wait','<div class="empty">กำลังโหลด…</div>'];
-  if(!A.db)return ['out','<div class="empty">กรุณาเข้าสู่ระบบ Claude ก่อน จึงจะกรอกข้อมูลได้</div>'];
+  if(!A.db)return ['out','<div class="empty">ยังเชื่อมต่อฐานข้อมูลไม่ได้</div>'];
   if(A.uid===undefined||(A.uid&&!A.S.mineLoaded))return ['wait','<div class="empty">กำลังโหลด…</div>'];
-  if(!A.uid)return ['out','<div class="empty">ระบบยังระบุตัวตนของบัญชีนี้ไม่ได้ ลองเปิดหน้านี้ใหม่อีกครั้ง</div>'];
+  if(!A.uid)return ['out','<div class="empty"><p>เข้าสู่ระบบด้วยบัญชี Google ของนักเรียนหรือผู้ปกครองก่อน แล้วจึงกรอกข้อมูลได้</p><button class="btn" data-signin>เข้าสู่ระบบด้วย Google</button></div>'];
   return ['form',null];
 }
 function draw(){
   if(!root)return;subscribe();
   const [st,html]=body(),box=root.querySelector('[data-body]');
-  if(st!=='form'){if(drawn!==st){box.innerHTML=html;drawn=st}return}
+  if(st!=='form'){if(drawn!==st){box.innerHTML=html;drawn=st;box.querySelector('[data-signin]')?.addEventListener('click',()=>A.signIn())}return}
   const m=A.S.mine,[t,c]=status(m);
   const sbox=root.querySelector('[data-st]');
   if(drawn!=='form'){
@@ -46,7 +46,7 @@ function draw(){
   if(!dirty){
     const f=root.querySelector('[data-f]');
     A.inlineForm(f,'f-mine',{path:'intake/'+A.uid,old:m||{},fields:fields(),merge:true,extra:{status:'pending'},
-      denied:'บัญชีนี้ยังส่งข้อมูลไม่ได้ ให้ครูแชร์เว็บให้บัญชีนี้ในระดับ “ผู้มีส่วนร่วม (Contributor)” ก่อน',
+      denied:'บัญชีนี้ส่งข้อมูลไม่ได้ ลองออกจากระบบแล้วเข้าสู่ระบบใหม่',
       after:()=>{dirty=false;A.fx.confetti();A.toast('ส่งข้อมูลถึงครูแล้ว ขอบคุณ!')}},m?'แก้ไขข้อมูลของฉัน':'กรอกข้อมูลของฉัน',m?'ส่งข้อมูลที่แก้ไข':'ส่งข้อมูลถึงครู');
     f.querySelector('form').addEventListener('input',()=>dirty=true);
   }
