@@ -29,11 +29,28 @@ auth.onAuthStateChanged(u => {
 });
 const provider = new firebase.auth.GoogleAuthProvider();
 provider.setCustomParameters({ prompt: 'select_account' });
-FB.signIn = () => auth.signInWithPopup(provider).catch(e => {
-  if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) return auth.signInWithRedirect(provider);
-  if (e && e.code === 'auth/popup-closed-by-user') return;
-  throw e;
-});
+const LOGIN_CLIENT_ID = window.GOOGLE_CLIENT_ID && !/ใส่ค่า/.test(window.GOOGLE_CLIENT_ID) ? window.GOOGLE_CLIENT_ID : '';
+/* ล็อกอินผ่าน Google Identity Services บนหน้าเว็บนี้โดยตรง แล้วส่งสิทธิ์ให้ Firebase
+   (ไม่ผ่านโดเมน firebaseapp.com ซึ่งเบราว์เซอร์รุ่นใหม่มักบล็อก) */
+FB.signIn = () => {
+  if (LOGIN_CLIENT_ID && window.google?.accounts?.oauth2) {
+    return new Promise((res, rej) => {
+      const tc = google.accounts.oauth2.initTokenClient({
+        client_id: LOGIN_CLIENT_ID, scope: 'openid email profile', prompt: 'select_account',
+        callback: r => {
+          if (r.error) return rej(Object.assign(new Error(r.error_description || r.error), { code: r.error }));
+          auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(null, r.access_token)).then(res, rej);
+        },
+        error_callback: e => { if (e?.type === 'popup_closed') res(); else rej(Object.assign(new Error(e?.message || e?.type || 'popup'), { code: e?.type })); }
+      });
+      tc.requestAccessToken();
+    });
+  }
+  return auth.signInWithPopup(provider).catch(e => {   // สำรอง: ถ้าระบบของ Google ยังโหลดไม่เสร็จ
+    if (e && e.code === 'auth/popup-closed-by-user') return;
+    throw e;
+  });
+};
 FB.signOut = () => auth.signOut();
 FB.isAdmin = () => isAdmin(FB.user);
 FB.userReady = userReady;
