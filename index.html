@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องเรียนออนไลน์ของครู</title>
+<meta name="claude:search" content="เว็บไซต์ห้องเรียนของครู มีหน้าบ้านแสดงผลงาน เกียรติบัตร คลังใบงานนักเรียนแยกตามวิชาและระดับชั้น แบบฟอร์มให้นักเรียนกรอกข้อมูลพื้นฐานและปักหมุดบ้าน งานวิจัยในชั้นเรียน และห้องทดลองแบบจำลองให้นักเรียนกดเล่นเรียนรู้ หลังบ้านใช้รหัสผ่านผู้ดูแล อัปโหลดไฟล์เข้า Google Drive และเก็บข้อมูลนักเรียนพร้อมรูปและพิกัดบ้าน หน้าตาสีน้ำเงินสดตัดเขียวมะนาวและส้มปะการัง คล้ายเว็บพอร์ตโฟลิโอครูและระบบสารสนเทศห้องเรียน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/front.css">
+<link rel="stylesheet" href="css/admin.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="progress"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home">
+      <i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z" fill="#d4ff3a" stroke="#d4ff3a" stroke-width="1.5"/><path d="M7 11.5v4.5c3 2 7 2 10 0v-4.5" stroke="#fff" stroke-width="2"/></svg></i>
+      <span><span id="brand">ห้องเรียนออนไลน์</span><small id="brandSub"></small></span>
+    </a>
+    <nav class="main" id="nav" aria-label="เมนูหลัก"></nav>
+    <div class="tools">
+      <button class="iconbtn" id="openPal" title="ค้นหาทั้งเว็บ (Ctrl+K)" aria-label="ค้นหา"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg></button>
+      <a class="iconbtn" href="#admin" title="หลังบ้านสำหรับผู้ดูแล" aria-label="หลังบ้าน"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg></a>
+    </div>
+  </div>
+</header>
+<div id="note" hidden></div>
+
+<main id="app"><div class="wrap muted" style="padding:80px 16px;text-align:center">กำลังโหลด…</div></main>
+
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <div><b id="fName">ห้องเรียนออนไลน์</b><div id="fSchool"></div></div>
+    <div id="fContact" class="muted" style="color:#b8bfe3"></div>
+  </div>
+</footer>
+
+<div class="ov" id="ov" hidden><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
+<div class="pal" id="pal" hidden><div class="box" role="dialog" aria-label="ค้นหาทั้งเว็บ"><input id="palq" placeholder="ค้นหาใบงาน ข้อสอบ งานวิจัย แบบจำลอง…" autocomplete="off"><ul id="pall"></ul></div></div>
+<div id="toast" hidden></div>
+<canvas id="confetti" hidden></canvas>
+
+<!-- ส่วนกลาง -->
+<script src="js/core.js"></script>
+<script src="js/library.js"></script>
+<!-- หน้าเว็บ: แต่ละหน้าแยกไฟล์ แก้ไขทีละหน้าได้ -->
+<script src="pages/home.js"></script>
+<script src="pages/works.js"></script>
+<script src="pages/sheets.js"></script>
+<script src="pages/student-form.js"></script>
+<script src="pages/research.js"></script>
+<script src="pages/lab.js"></script>
+<script src="pages/admin.js"></script>
+<script src="pages/admin-students.js"></script>
+<!-- แบบจำลองในห้องทดลอง: เพิ่มไฟล์ใหม่ใน sims/ แล้วใส่บรรทัดที่นี่ -->
+<script src="sims/fractions.js"></script>
+<script src="sims/array-multiply.js"></script>
+<script src="sims/pendulum.js"></script>
+<script src="sims/moon-phases.js"></script>
+<script src="sims/linear-graph.js"></script>
+<!-- เริ่มทำงาน -->
+<script src="js/app.js"></script>
+</body>
+</html>
