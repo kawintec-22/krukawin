@@ -16,6 +16,8 @@ service cloud.firestore {
     match /research/{id} { allow read, write: if isAdmin(); }   // งานวิจัย: เฉพาะผู้ดูแล
     match /labs/{id}     { allow read: if true; allow write: if isAdmin(); }
     match /activities/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /notices/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /videos/{id}   { allow read: if true; allow write: if isAdmin(); }
 
     // สถิติผู้เข้าชม: ทุกคนอ่านได้ เพิ่มได้ทีละ 1 เท่านั้น
     match /stats/{id} {

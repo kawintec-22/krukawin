@@ -6,7 +6,7 @@
    ========================================================= */
 {
 const A=App,esc=A.esc,$=A.$;
-const TAB_ORDER=['overview','students','sheets','works','activities','research','labs','profile','settings'];
+const TAB_ORDER=['overview','notices','students','sheets','videos','works','activities','research','labs','profile','settings'];
 A.forms=new Map();                 // ฟอร์มที่กำลังเปิด -> ข้อมูลสำหรับบันทึก
 let root=null,tab='overview',tabObj=null,fails=0,lockUntil=0,memOK='';
 
@@ -57,7 +57,7 @@ const crud=(coll,label)=>{
       });render()},
     update:render};
 };
-[['sheets','ใบงานนักเรียน'],['works','ผลงานและเกียรติบัตร'],['activities','ภาพกิจกรรม'],['research','งานวิจัยในชั้นเรียน'],['labs','ลิงก์แบบจำลองภายนอก']].forEach(([c,l])=>A.adminTab(c,crud(c,l)));
+[['notices','ประกาศ / การบ้าน / กิจกรรม'],['sheets','ใบงานนักเรียน'],['videos','คลังวิดีโอสอน'],['works','ผลงานและเกียรติบัตร'],['activities','ภาพกิจกรรม'],['research','งานวิจัยในชั้นเรียน'],['labs','ลิงก์แบบจำลองภายนอก']].forEach(([c,l])=>A.adminTab(c,crud(c,l)));
 
 /* ---------- ภาพรวม ---------- */
 A.adminTab('overview',{label:'ภาพรวม',
@@ -65,7 +65,7 @@ A.adminTab('overview',{label:'ภาพรวม',
     <div class="kpis" data-k></div>
     <div class="two" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
       <div class="panel"><h3>Google Drive</h3><div data-drive class="status"><i></i>กำลังตรวจสอบ…</div><p class="muted" data-folder></p></div>
-      <div class="panel"><h3>เพิ่มด่วน</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${['students','sheets','works','activities','research'].map(t=>`<button class="btn sm ghost" data-go="${t}">+ ${esc(A.adminTabs[t]?.label||t)}</button>`).join('')}</div></div>
+      <div class="panel"><h3>เพิ่มด่วน</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${['notices','students','sheets','videos','works','activities','research'].map(t=>`<button class="btn sm ghost" data-go="${t}">+ ${esc(A.adminTabs[t]?.label||t)}</button>`).join('')}</div></div>
     </div>
     <div class="panel" data-stats></div>
     <div class="panel"><h3>แก้ไขล่าสุด</h3><ul class="rows" data-recent></ul></div>`;

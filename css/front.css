@@ -133,3 +133,41 @@
 .gnav:hover{background:rgba(255,255,255,.2)}
 .gfoot{text-align:center;padding:12px}.gfoot a{color:var(--lime)}
 @media(max-width:600px){.gnav{width:36px;height:56px;font-size:26px}}
+
+/* ----- ประกาศ / การบ้าน / ปฏิทิน (หน้าแรก) ----- */
+.nwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:24px;align-items:start}
+.nlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ntc{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:16px;padding:14px 16px}
+.ntc h3{font-size:18px;margin:4px 0 2px}.ntc p{margin:4px 0 0;white-space:pre-wrap}
+.nd{width:60px;height:60px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);display:grid;place-items:center;align-content:center;line-height:1}
+.nd b{font-family:Prompt,sans-serif;font-size:24px;font-weight:700}.nd span{font-size:12px}
+.nmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nmeta .tag.s{--c:inherit}
+.due{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--alt)}
+.due.now{background:#e5383b;color:#fff}.due.soon{background:var(--sun);color:#0f1222}.due.past{opacity:.6}
+.linkbtn{border:0;background:none;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;position:sticky;top:90px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calh b{font-family:Prompt,sans-serif;font-weight:600}
+.calh button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calg small{color:var(--mute);font-size:12px;padding:4px 0}
+.calg button{aspect-ratio:1;border:0;border-radius:10px;background:none;cursor:pointer;font-size:14px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:36px}
+.calg button:hover{background:var(--alt)}
+.calg button.has{font-weight:700}
+.calg button.today{outline:2px solid var(--blue);outline-offset:-2px}
+.calg button.on{background:var(--blue);color:#fff}
+.calg i{display:flex;gap:2px}.calg em,.calk em{display:inline-block;width:6px;height:6px;border-radius:50%}
+.calk{display:flex;gap:14px;justify-content:center;font-size:13px;color:var(--mute);margin-top:10px}
+.calk span{display:flex;align-items:center;gap:6px}
+@media(max-width:860px){.nwrap{grid-template-columns:1fr}.cal{position:static}}
+
+/* ----- วิดีโอสอน ----- */
+.vcard{cursor:pointer}
+.vcard .cover{background:#0f1222}
+.vcard .play{position:absolute;width:64px;height:46px;left:50%;top:50%;transform:translate(-50%,-50%);transition:transform .2s;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.vcard:hover .play{transform:translate(-50%,-50%) scale(1.12)}
+.vcard .seen{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(15,18,34,.8);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
+.dlg.wide{width:min(980px,100%)}
+.vplayer{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.vplayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

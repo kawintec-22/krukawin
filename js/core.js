@@ -9,7 +9,7 @@
 window.App = (() => {
 const A = {
   pages:{}, order:[], schema:{}, sims:[], adminTabs:{}, adminOrder:[],
-  S:{profile:{}, config:{}, works:[], sheets:[], exams:[], research:[], labs:[], activities:[], students:[], intake:[], mine:null},
+  S:{profile:{}, config:{}, works:[], sheets:[], exams:[], research:[], labs:[], activities:[], notices:[], videos:[], students:[], intake:[], mine:null},
   db:null, assets:null, mcp:null, user:null, canEdit:null
 };
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
@@ -55,7 +55,7 @@ let tt;A.toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeo
 A.note=m=>{const n=$('#note');n.textContent=m||'';n.hidden=!m};
 let onClose=null;
 A.modal=(html,cb)=>{$('#dlg').innerHTML=html;$('#ov').hidden=false;onClose=cb||null;setTimeout(()=>$('#dlg input:not([type=file]),#dlg select,#dlg textarea,#dlg button')?.focus(),40);return $('#dlg')};
-A.closeModal=()=>{$('#ov').hidden=true;$('#dlg').innerHTML='';const f=onClose;onClose=null;f&&f()};
+A.closeModal=()=>{$('#ov').hidden=true;$('#dlg').innerHTML='';$('#dlg').classList.remove('wide');const f=onClose;onClose=null;f&&f()};
 
 /* ---------- ปกการ์ดที่สร้างอัตโนมัติ ---------- */
 const PAT={
@@ -101,6 +101,7 @@ async function collect(F,form,old,step){
       const p=A.parseLoc(v);if(!p)throw new Error('อ่านพิกัดไม่ได้ — ใน Google Maps ให้กดค้างที่บ้าน แล้วคัดลอกตัวเลขพิกัดมาวาง');
       d.lat=p.lat;d.lng=p.lng;d[f.k]=`${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}`;continue}
     if(f.t==='url'&&v&&!A.isHttps(v))throw new Error('ลิงก์ต้องขึ้นต้นด้วย https://');
+    if(f.check&&v){const m=f.check(v);if(m)throw new Error(m)}
     d[f.k]=f.t==='number'&&v!==''?Number(v):v;
   }
   for(const f of F){                     // รอบสอง: อัปโหลดไฟล์
@@ -315,6 +316,7 @@ const palIndex=()=>{
   add('sheets','ใบงาน',r=>[r.grade,r.subject].filter(Boolean).join(' · '));
   add('works','ผลงาน',r=>r.cat||'');
   if(A.canEdit)add('research','งานวิจัย',r=>[r.year,r.subject].filter(Boolean).join(' · '));
+  A.pub('videos').forEach(r=>L.push({t:r.title||'',s:'วิดีโอสอน',sub:[r.grade,r.subject].filter(Boolean).join(' · '),h:'#videos'}));
   A.pub('activities').forEach(r=>L.push({t:r.title||'',s:'ภาพกิจกรรม',sub:[A.fmtDate(r.date),r.place].filter(Boolean).join(' · '),h:'#activities'}));
   A.sims.forEach(s=>L.push({t:s.title,s:'แบบจำลอง',sub:s.subject,h:'#lab',sim:s.id}));
   A.pub('labs').forEach(r=>L.push({t:r.title,s:'แบบจำลอง',sub:r.subject||'',h:A.isHttps(r.link)?r.link:'#lab',ext:A.isHttps(r.link)}));
