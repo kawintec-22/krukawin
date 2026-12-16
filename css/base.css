@@ -173,3 +173,8 @@ th{font-family:Prompt,sans-serif;font-weight:500;font-size:14px;color:var(--mute
 kbd{font-family:inherit;font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;color:var(--mute)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ตัวนับผู้เข้าชมที่ส่วนท้าย */
+.vcount{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;flex-basis:100%;border-top:1px solid #262b4b;padding-top:14px;margin-top:6px}
+.vcount b{color:var(--lime);font-family:Prompt,sans-serif;font-weight:600;font-size:18px}
+.vcount small{color:#8d94bd}

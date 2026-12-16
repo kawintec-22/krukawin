@@ -86,3 +86,15 @@
 .sdetail dt{color:var(--mute)}
 .sdetail dd{margin:0;white-space:pre-wrap}
 @media(max-width:600px){.sdetail{grid-template-columns:1fr}.sdetail .pic{width:140px}}
+
+/* ----- สถิติผู้เข้าชม ----- */
+.vk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px;margin-bottom:8px}
+.vk div{background:var(--alt);border-radius:14px;padding:12px 14px}
+.vk b{display:block;font-family:Prompt,sans-serif;font-size:28px;font-weight:700;color:var(--blue);line-height:1.1}
+.vk span{font-size:13px;color:var(--mute)}
+.vh{font-size:15px;font-weight:500;color:var(--mute);margin:16px 0 8px}
+.vbars{display:flex;align-items:flex-end;gap:3px;height:140px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.vb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-width:0}
+.vb i{display:block;background:var(--blue);border-radius:4px 4px 0 0;transition:height .6s}
+.vb:hover i{background:var(--coral)}
+.vb span{position:absolute;bottom:-20px;inset-inline:0;text-align:center;font-size:11px;color:var(--mute);white-space:nowrap}

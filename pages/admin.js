@@ -67,9 +67,10 @@ A.adminTab('overview',{label:'ภาพรวม',
       <div class="panel"><h3>Google Drive</h3><div data-drive class="status"><i></i>กำลังตรวจสอบ…</div><p class="muted" data-folder></p></div>
       <div class="panel"><h3>เพิ่มด่วน</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${['students','sheets','works','activities','research'].map(t=>`<button class="btn sm ghost" data-go="${t}">+ ${esc(A.adminTabs[t]?.label||t)}</button>`).join('')}</div></div>
     </div>
+    <div class="panel" data-stats></div>
     <div class="panel"><h3>แก้ไขล่าสุด</h3><ul class="rows" data-recent></ul></div>`;
     box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tab=b.dataset.go;renderTab();setTimeout(()=>$('[data-add]',root)?.click(),60)}});
-    this.drive();this.update()},
+    this.drive();A.visitorsPanel?.(box.querySelector('[data-stats]'));this.update()},
   async drive(){const el=this.box.querySelector('[data-drive]');
     if(!A.mcp){el.innerHTML='<i class="bad"></i>ยังใช้ Google Drive ไม่ได้';return}
     try{const r=await A.mcp.listTools('Google Drive'),s=r.servers?.[0];

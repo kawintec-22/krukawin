@@ -17,6 +17,18 @@ service cloud.firestore {
     match /labs/{id}     { allow read: if true; allow write: if isAdmin(); }
     match /activities/{id} { allow read: if true; allow write: if isAdmin(); }
 
+    // สถิติผู้เข้าชม: ทุกคนอ่านได้ เพิ่มได้ทีละ 1 เท่านั้น
+    match /stats/{id} {
+      allow read: if true;
+      allow create: if id.matches('^(d-[0-9]{8}|m-[0-9]{6}|total)$')
+        && request.resource.data.keys().hasOnly(['views', 'visitors'])
+        && request.resource.data.views == 1 && request.resource.data.visitors in [0, 1];
+      allow update: if request.resource.data.keys().hasOnly(['views', 'visitors'])
+        && request.resource.data.views == resource.data.get('views', 0) + 1
+        && request.resource.data.visitors - resource.data.get('visitors', 0) in [0, 1];
+      allow delete: if isAdmin();
+    }
+
     // ข้อมูลส่วนตัว: เฉพาะผู้ดูแล
     match /students/{id} { allow read, write: if isAdmin(); }
     match /admin/{id}    { allow read, write: if isAdmin(); }
