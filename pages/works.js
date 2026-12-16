@@ -4,7 +4,7 @@
    ========================================================= */
 {
 const A=App,esc=A.esc;
-const CATS=['เกียรติบัตร','รางวัล / ผลงานดีเด่น','ไฟล์งาน / เอกสาร','สื่อการสอน','ภาพกิจกรรม'];
+const CATS=['เกียรติบัตร','รางวัล / ผลงานดีเด่น','ไฟล์งาน / เอกสาร','สื่อการสอน'];
 const CCOL=['#7b4dff','#ffb020','#2d4bff','#00a88f','#e0457b'];
 const ccol=c=>CCOL[Math.max(0,CATS.indexOf(c))];
 A.WORK_CATS=CATS;
@@ -27,7 +27,7 @@ A.workCard=r=>`<article class="card" data-rv data-tilt>
 
 A.page('works',A.library({
   label:'ผลงานครู',coll:'works',color:'#7b4dff',view:'cards',
-  title:'ผลงานและเกียรติบัตร',sub:'เกียรติบัตร รางวัล ไฟล์งาน สื่อการสอน และภาพกิจกรรมของครู',
+  title:'ผลงานและเกียรติบัตร',sub:'เกียรติบัตร รางวัล ไฟล์งาน และสื่อการสอนของครู',
   ph:'ค้นหาผลงาน…',searchKeys:['title','issuer','desc'],
   filters:[{k:'cat',label:'ประเภท',opts:CATS,color:ccol}],
   sort:(a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(b.at||0)-(a.at||0),

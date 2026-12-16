@@ -62,6 +62,7 @@ buildNav();route();
   const list=c=>db.collection(c).onSnapshot(s=>{A.S[c]=s.docs.map(x=>({...x.data(),id:x.id}));ok(s);refresh()},fail);
   db.doc('site/profile').onSnapshot(s=>{A.S.profile=s.exists?{...s.data()}:{};ok(s);refresh()},fail);
   ['works','sheets','research','labs'].forEach(list);
+  db.collection('activities').onSnapshot(s=>{A.S.activities=s.docs.map(x=>({...x.data(),id:x.id}));refresh()},e=>console.warn('activities: อัปเดตกฎ firestore.rules เพื่อเปิดเมนูภาพกิจกรรม',e));
   A.uid=user&&user.id?await user.id().catch(()=>null):null;refresh();
   if(A.canEdit){
     db.collection('students').onSnapshot(s=>{A.S.students=s.docs.map(x=>({...x.data(),id:x.id}));refresh()},()=>{});

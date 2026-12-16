@@ -62,7 +62,7 @@ code{overflow-wrap:anywhere}
 .logo small{display:block;font-family:Anuphan,sans-serif;font-weight:400;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav.main{display:flex;gap:2px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
 nav.main::-webkit-scrollbar{display:none}
-nav.main a{flex:none;padding:8px 13px;border-radius:12px;text-decoration:none;font-weight:500;color:var(--mute);min-height:44px;display:flex;align-items:center;transition:color .2s,background .2s}
+nav.main a{flex:none;padding:8px 10px;font-size:16px;border-radius:12px;text-decoration:none;font-weight:500;color:var(--mute);min-height:44px;display:flex;align-items:center;transition:color .2s,background .2s}
 nav.main a:hover{color:var(--ink)}
 nav.main a.on{color:#fff;background:var(--blue)}
 .tools{display:flex;gap:8px}

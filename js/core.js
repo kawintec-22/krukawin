@@ -9,7 +9,7 @@
 window.App = (() => {
 const A = {
   pages:{}, order:[], schema:{}, sims:[], adminTabs:{}, adminOrder:[],
-  S:{profile:{}, config:{}, works:[], sheets:[], exams:[], research:[], labs:[], students:[], intake:[], mine:null},
+  S:{profile:{}, config:{}, works:[], sheets:[], exams:[], research:[], labs:[], activities:[], students:[], intake:[], mine:null},
   db:null, assets:null, mcp:null, user:null, canEdit:null
 };
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
@@ -82,6 +82,9 @@ A.fields=(F,v={})=>'<div class="fgrid">'+F.map(f=>{
         `<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 28h-2a7 7 0 0 1-1-14 10 10 0 0 1 19-2 7 7 0 0 1 2 14h-2M20 18v14M15 23l5-5 5 5"/></svg>`;
       const dest=f.t==='drive'?'ไฟล์จะเก็บใน Google Drive ของครู':'รูปจะย่อขนาดและเก็บในเว็บ (เห็นเฉพาะผู้ดูแล)';
       return `<label class="fld wide"><span>${esc(f.l)}</span><span class="drop" data-drop>${prev}<input type="file" name="${n}" accept="${esc(f.accept||'')}"><span><b>เลือกไฟล์</b> หรือลากไฟล์มาวาง<br><small data-fn>${cur?'ปัจจุบัน: '+esc(cur)+' · เลือกใหม่เพื่อแทนที่':dest}</small></span></span></label>`;}
+    case 'photos':{const P=Array.isArray(v[n])?v[n]:[];
+      return `<div class="fld wide"><span>${esc(f.l)}${req}</span>${P.length?`<div class="pgrid">${P.map((p,i)=>`<label class="pth"><img src="${esc(A.photoUrl(p,240))}" alt="" loading="lazy"><input type="checkbox" name="${n}__rm" value="${i}"><span>ลบ</span></label>`).join('')}</div><small>มี ${P.length} รูป · ติ๊ก “ลบ” ที่รูปที่ไม่ต้องการ</small>`:''}
+        <label class="drop" data-drop style="margin-top:8px"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="9" width="28" height="22" rx="4"/><circle cx="15" cy="17" r="3"/><path d="M6 27l9-7 7 6 4-3 8 6"/></svg><input type="file" name="${n}" accept="image/*" multiple><span><b>${P.length?'เพิ่มรูป':'เลือกรูป'}</b> ได้หลายรูปพร้อมกัน หรือลากมาวาง<br><small data-fn>รูปจะย่อขนาดแล้วเก็บใน Google Drive ของครู (สูงสุด ${f.max||60} รูปต่ออัลบั้ม)</small></span></label></div>`;}
     case 'loc':{const p=A.parseLoc(val);return `<div class="fld wide"><span>${esc(f.l)}${req}</span><div class="locrow"><input name="${n}" data-loc value="${esc(val)}" placeholder="เช่น 15.123456, 102.123456 หรือวางลิงก์ Google Maps"><a class="btn sm coral" href="https://www.google.com/maps" target="_blank" rel="noopener">เปิด Google Maps</a></div><small data-locok>${p?`<a class="flink" href="${esc(A.mapLink(p.lat,p.lng))}" target="_blank" rel="noopener">ตรวจตำแหน่งที่ปักใน Google Maps ↗</a>`:esc(f.hint||'')}</small></div>`;}
     default:return wrap(`<input name="${n}" type="${f.t||'text'}" value="${esc(val)}"${f.ph?` placeholder="${esc(f.ph)}"`:''}${f.t==='number'?' inputmode="numeric"':''}>`);
   }}).join('')+'</div>';
@@ -89,7 +92,7 @@ A.fields=(F,v={})=>'<div class="fgrid">'+F.map(f=>{
 async function collect(F,form,old,step){
   const d={};
   for(const f of F){                     // รอบแรก: ตรวจและเก็บค่าข้อความ
-    if(f.t==='drive'||f.t==='image')continue;
+    if(f.t==='drive'||f.t==='image'||f.t==='photos')continue;
     const el=form.elements[f.k];
     if(f.t==='check'){d[f.k]=!!el?.checked;continue}
     const v=(el?.value??'').trim();
@@ -108,6 +111,22 @@ async function collect(F,form,old,step){
         Object.assign(d,{driveId:r.driveId,driveLink:r.link,fileName:file.name,fileType:r.fileType,shared:r.shared});
         if(file.type.startsWith('image/')&&A.assets){step('กำลังทำภาพย่อสำหรับการ์ด…');try{d.thumbId=await A.uploadImage(file,720)}catch{}}
       }else for(const k of ['driveId','driveLink','fileName','fileType','shared','thumbId','fileId'])if(old[k]!==undefined)d[k]=old[k];
+    }else if(f.t==='photos'){
+      const P=Array.isArray(old[f.k])?old[f.k]:[];
+      const rm=new Set([...form.querySelectorAll(`input[name="${f.k}__rm"]:checked`)].map(x=>+x.value));
+      const keep=P.filter((_,i)=>!rm.has(i));d._trash=P.filter((_,i)=>rm.has(i)).map(p=>p.id);
+      const files=[...(form.elements[f.k]?.files||[])].filter(x=>x.type.startsWith('image/'));
+      if(keep.length+files.length>(f.max||60))throw new Error(`อัลบั้มหนึ่งมีได้ไม่เกิน ${f.max||60} รูป`);
+      if(f.req&&!keep.length&&!files.length)throw new Error('กรุณาเลือกรูปอย่างน้อย 1 รูป');
+      d._new=0;d._failed=0;
+      for(let i=0;i<files.length;i++){
+        step(`กำลังอัปโหลดรูป ${i+1} จาก ${files.length} เข้า Google Drive…`);
+        try{const big=await A.resizeImage(files[i],1600,.85),name=files[i].name.replace(/\.[^.]+$/,'')+'.jpg';
+          const r=await A.drive.upload(new File([big],name,{type:'image/jpeg'}),f.folder,()=>{});
+          keep.push({id:r.driveId,link:r.link,thumb:await A.thumbData(files[i],220),name:files[i].name});d._new++}
+        catch(e){if(i===0&&!keep.length)throw e;console.warn(e);d._failed++}
+      }
+      d[f.k]=keep;d.cover=keep[0]?.thumb||'';
     }else if(f.t==='image'){
       if(file){if(!A.assets)throw new Error('บัญชีนี้อัปโหลดรูปไม่ได้');step('กำลังอัปโหลดรูป…');d[f.k+'Id']=await A.uploadImage(file,f.size||600)}
       else if(old[f.k+'Id'])d[f.k+'Id']=old[f.k+'Id'];
@@ -126,10 +145,13 @@ A.save=async o=>{
     const d=await collect(o.fields,form,old,step);
     step('กำลังบันทึกข้อมูล…');
     const base=o.merge?Object.fromEntries(Object.entries(old).filter(([k])=>k!=='id')):{};
+    const trash=d._trash||[],nNew=d._new||0,nFail=d._failed||0;delete d._trash;delete d._new;delete d._failed;
     const doc={...base,...d,...(o.extra||{}),at:old.at||Date.now(),upd:Date.now(),sample:false};
     const ref=o.path?A.db.doc(o.path):(o.id?A.db.collection(o.coll).doc(o.id):A.db.collection(o.coll).doc());
     await ref.set(doc);
     if(old.driveId&&doc.driveId!==old.driveId)A.drive.trash(old.driveId);
+    trash.forEach(id=>A.drive.trash(id));
+    if(nNew||nFail){if(nNew)A.fx.confetti();A.toast(nFail?`บันทึกแล้ว แต่อัปโหลดไม่สำเร็จ ${nFail} รูป ลองเพิ่มรูปที่ขาดอีกครั้ง`:`อัปโหลด ${nNew} รูปเข้า Google Drive และบันทึกแล้ว`);return true}
     if(d.driveId&&d.driveId!==old.driveId){A.fx.confetti();A.toast(d.shared===false?'บันทึกแล้ว แต่ตั้งค่าแชร์ไฟล์ใน Drive ไม่สำเร็จ':'อัปโหลดเข้า Google Drive และบันทึกแล้ว')}
     else A.toast('บันทึกแล้ว');
     return true;
@@ -181,7 +203,7 @@ A.drive={
       if(file.size>0.7*MB)throw new Error('อุปกรณ์นี้ส่งได้ไฟล์ละไม่เกิน 700 KB — ลองใช้คอมพิวเตอร์ หรืออัปโหลดเองใน Drive แล้วใส่ลิงก์แทน');
       content=await toB64(file);
     }
-    const parentId=A.S.config.folders?.[folderKey]||A.S.config.folders?.root;
+    const parentId=await this.folder(folderKey);
     const input={title:file.name,base64Content:content,contentMimeType:type,disableConversionToGoogleType:true};
     if(parentId)input.parentId=parentId;
     step('กำลังอัปโหลดไป Google Drive…');
@@ -194,9 +216,23 @@ A.drive={
       if(A.isHttps(s?.payload?.shareableLink))link=s.payload.shareableLink}catch(e){shared=false;console.warn(e)}
     return {driveId:f.id,link,fileType:type,shared};
   },
+  TITLES:{sheets:'ใบงานนักเรียน',works:'ผลงานและเกียรติบัตร',research:'งานวิจัยในชั้นเรียน',activities:'ภาพกิจกรรม'},
+  async folder(key){      // หาโฟลเดอร์ของหมวด ถ้ายังไม่มีให้สร้างในโฟลเดอร์หลัก
+    const F=A.S.config.folders||{};if(F[key])return F[key];if(!F.root||!this.TITLES[key])return F.root;
+    const r=await A.mcp.callTool(this.server,'create_file',{title:this.TITLES[key],contentMimeType:'application/vnd.google-apps.folder',parentId:F.root});
+    const id=r?.payload?.id;if(!id)return F.root;
+    const cfg=Object.fromEntries(Object.entries(A.S.config).filter(([k])=>k!=='id'));
+    try{await A.db.doc('admin/config').set({...cfg,folders:{...F,[key]:id}})}catch{}
+    A.S.config={...A.S.config,folders:{...F,[key]:id}};return id;
+  },
   async trash(id){try{if(A.mcp&&id)await A.mcp.callTool(this.server,'trash_file',{fileId:id})}catch(e){console.warn('trash',e)}}
 };
 /* ย่อรูปแล้วเก็บในเว็บ */
+const bitmap=async f=>{try{return await createImageBitmap(f)}catch{throw new Error('เปิดรูปนี้ไม่ได้ ใช้ไฟล์ JPG หรือ PNG')}};
+const scaled=(bmp,max)=>{const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c};
+A.resizeImage=async(file,max=1600,q=.85)=>{const c=scaled(await bitmap(file),max);return new Promise(r=>c.toBlob(r,'image/jpeg',q))};
+A.thumbData=async(file,max=220)=>scaled(await bitmap(file),max).toDataURL('image/jpeg',.7);
+A.photoUrl=(p,w=800)=>w<=300&&p.thumb?p.thumb:`https://drive.google.com/thumbnail?id=${encodeURIComponent(p.id)}&sz=w${w}`;
 A.uploadImage=async(file,max=600)=>{
   let bmp;try{bmp=await createImageBitmap(file)}catch{throw new Error('เปิดรูปนี้ไม่ได้ ใช้ไฟล์ JPG หรือ PNG')}
   const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
@@ -260,7 +296,7 @@ document.addEventListener('input',e=>{const i=e.target;if(!i.matches?.('[data-lo
   o.innerHTML=!i.value.trim()?'':p?`<a class="flink" href="${esc(A.mapLink(p.lat,p.lng))}" target="_blank" rel="noopener">พิกัด ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)} · ตรวจใน Google Maps ↗</a>`:'<span style="color:#e5383b">ยังอ่านพิกัดไม่ได้ — ลิงก์ย่อแบบ maps.app.goo.gl ใช้ไม่ได้ ให้คัดลอกตัวเลขพิกัดแทน</span>'});
 
 /* ---------- ช่องเลือกไฟล์: ลากวาง ---------- */
-document.addEventListener('change',e=>{const i=e.target;if(i.type==='file'&&i.closest('[data-drop]')){const f=i.files[0],s=i.closest('[data-drop]').querySelector('[data-fn]');if(f&&s)s.textContent=`${f.name} · ${(f.size/MB).toFixed(2)} MB`}});
+document.addEventListener('change',e=>{const i=e.target;if(i.type==='file'&&i.closest('[data-drop]')){const f=i.files[0],s=i.closest('[data-drop]').querySelector('[data-fn]');if(f&&s)s.textContent=i.files.length>1?`เลือกแล้ว ${i.files.length} รูป`:`${f.name} · ${(f.size/MB).toFixed(2)} MB`}});
 ['dragover','dragleave','drop'].forEach(t=>document.addEventListener(t,e=>{const z=e.target.closest?.('[data-drop]');if(!z)return;e.preventDefault();
   z.classList.toggle('over',t==='dragover');
   if(t==='drop'&&e.dataTransfer.files.length){const i=z.querySelector('input[type=file]');i.files=e.dataTransfer.files;i.dispatchEvent(new Event('change',{bubbles:true}))}}));
@@ -279,6 +315,7 @@ const palIndex=()=>{
   add('sheets','ใบงาน',r=>[r.grade,r.subject].filter(Boolean).join(' · '));
   add('works','ผลงาน',r=>r.cat||'');
   add('research','งานวิจัย',r=>[r.year,r.subject].filter(Boolean).join(' · '));
+  A.pub('activities').forEach(r=>L.push({t:r.title||'',s:'ภาพกิจกรรม',sub:[A.fmtDate(r.date),r.place].filter(Boolean).join(' · '),h:'#activities'}));
   A.sims.forEach(s=>L.push({t:s.title,s:'แบบจำลอง',sub:s.subject,h:'#lab',sim:s.id}));
   A.pub('labs').forEach(r=>L.push({t:r.title,s:'แบบจำลอง',sub:r.subject||'',h:A.isHttps(r.link)?r.link:'#lab',ext:A.isHttps(r.link)}));
   return L;

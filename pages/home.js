@@ -8,12 +8,14 @@ const I={
   sheets:'<svg class="ti" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h14l8 8v24H12z"/><path d="M26 6v8h8M17 22h12M17 28h12M17 34h7"/></svg>',
   student:'<svg class="ti" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="14" r="6"/><path d="M7 36c0-7 5-11 11-11s11 4 11 11"/><path d="M33 16c-3 0-5 2-5 5 0 4 5 9 5 9s5-5 5-9c0-3-2-5-5-5z"/><circle cx="33" cy="21" r="1.6" fill="#fff"/></svg>',
   lab:'<svg class="ti" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6h10M19 6v11L9 35a3 3 0 0 0 3 4h20a3 3 0 0 0 3-4L25 17V6"/><path d="M13 28h18"/><circle cx="20" cy="33" r="1.5" fill="#fff"/></svg>',
+  activities:'<svg class="ti" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="32" height="26" rx="5"/><circle cx="16" cy="19" r="3.5"/><path d="M6 31l10-8 8 6 5-4 9 7"/></svg>',
   research:'<svg class="ti" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="10"/><path d="M27 27l10 10M14 21l3-4 3 3 4-6"/></svg>',
   works:'<svg class="ti" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="17" r="10"/><path d="M16 25l-3 14 9-5 9 5-3-14M22 12l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z"/></svg>'};
 const AREAS=[
   {id:'sheets',t:'ใบงานนักเรียน',d:'แยกตามวิชาและระดับชั้น',c:'#2d4bff',n:()=>A.pub('sheets').length},
   {id:'student',t:'ข้อมูลนักเรียน',d:'กรอกข้อมูลและปักหมุดบ้าน',c:'#ff6b4a',n:null},
   {id:'lab',t:'ห้องทดลอง',d:'แบบจำลองให้กดเล่นเรียนรู้',c:'#0f1222',n:()=>A.sims.length+A.pub('labs').length},
+  {id:'activities',t:'ภาพกิจกรรม',d:'บรรยากาศการเรียนรู้',c:'#e0457b',n:()=>A.pub('activities').length},
   {id:'research',t:'งานวิจัยในชั้นเรียน',d:'ปัญหา วิธีแก้ และผลลัพธ์',c:'#00a88f',n:()=>A.pub('research').length},
   {id:'works',t:'ผลงานครู',d:'เกียรติบัตรและรางวัล',c:'#7b4dff',n:()=>A.pub('works').length}];
 const arrow='<span class="go"><svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h10M10 5l4 4-4 4"/></svg></span>';

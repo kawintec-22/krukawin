@@ -15,6 +15,7 @@ service cloud.firestore {
     match /sheets/{id}   { allow read: if true; allow write: if isAdmin(); }
     match /research/{id} { allow read: if true; allow write: if isAdmin(); }
     match /labs/{id}     { allow read: if true; allow write: if isAdmin(); }
+    match /activities/{id} { allow read: if true; allow write: if isAdmin(); }
 
     // ข้อมูลส่วนตัว: เฉพาะผู้ดูแล
     match /students/{id} { allow read, write: if isAdmin(); }
