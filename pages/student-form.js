@@ -52,7 +52,7 @@ function draw(){
     f.querySelector('form').addEventListener('input',()=>dirty=true);
   }
 }
-A.page('student',{label:'ข้อมูลนักเรียน',nav:true,
+A.page('student',{label:'ข้อมูลนักเรียน',nav:false,adminOnly:true,
   mount(sec){root=sec;drawn='';
     sec.innerHTML=`<div class="band" style="--bc:#ff6b4a"><div class="deco" aria-hidden="true"><span style="width:240px;height:240px;background:rgba(255,255,255,.12);inset-inline-end:-70px;top:-80px"></span><span style="width:80px;height:80px;background:var(--lime);inset-inline-end:18%;bottom:-28px"></span><span style="width:24px;height:24px;background:var(--blue);inset-inline-end:34%;top:30%"></span></div>
       <div class="wrap"><h1>ข้อมูลพื้นฐานนักเรียน</h1><p>นักเรียนกรอกข้อมูลของตัวเองและปักหมุดบ้านจาก Google Maps เพื่อให้ครูดูแลและเยี่ยมบ้านได้ถูกต้อง</p></div></div>

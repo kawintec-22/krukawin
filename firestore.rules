@@ -13,7 +13,7 @@ service cloud.firestore {
     match /site/{id}     { allow read: if true; allow write: if isAdmin(); }
     match /works/{id}    { allow read: if true; allow write: if isAdmin(); }
     match /sheets/{id}   { allow read: if true; allow write: if isAdmin(); }
-    match /research/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /research/{id} { allow read, write: if isAdmin(); }   // งานวิจัย: เฉพาะผู้ดูแล
     match /labs/{id}     { allow read: if true; allow write: if isAdmin(); }
     match /activities/{id} { allow read: if true; allow write: if isAdmin(); }
 

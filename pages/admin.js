@@ -164,7 +164,7 @@ function render(){
   if(st==='login'){root.innerHTML=gate('เข้าสู่หลังบ้าน',`เข้าสู่ระบบด้วย ${esc(window.FB?.user?.email||'บัญชีผู้ดูแล')} แล้ว ✓<br>กรอกรหัสผ่านผู้ดูแลที่ตั้งไว้`,`<form data-login><input type="password" name="p" placeholder="รหัสผ่าน" autocomplete="current-password" required><p class="err"></p><button class="btn" type="submit">เข้าสู่ระบบ</button></form>`);bindGate();return}
   if(!root.querySelector('.adm')){
     root.innerHTML=`<div class="adm"><aside class="side"><div class="who"><b>หลังบ้าน</b><small data-who></small></div><nav data-tabs></nav>
-      <div class="sfoot"><a class="btn sm" href="#home">← ไปหน้าบ้าน</a><button class="btn sm" data-lockout>ล็อกหลังบ้าน</button></div></aside><div class="amain" data-panel></div></div>`;
+      <div class="sfoot"><a class="btn sm" href="#research">ดูหน้างานวิจัย</a><a class="btn sm" href="#student">ดูฟอร์มนักเรียนกรอกเอง</a><a class="btn sm" href="#home">← ไปหน้าบ้าน</a><button class="btn sm" data-lockout>ล็อกหลังบ้าน</button></div></aside><div class="amain" data-panel></div></div>`;
     root.querySelector('[data-tabs]').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;renderTab()}});
     root.querySelector('[data-lockout]').addEventListener('click',()=>{setOK('');root.innerHTML='';render()});
     renderTab();

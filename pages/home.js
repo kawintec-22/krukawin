@@ -13,10 +13,8 @@ const I={
   works:'<svg class="ti" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="17" r="10"/><path d="M16 25l-3 14 9-5 9 5-3-14M22 12l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z"/></svg>'};
 const AREAS=[
   {id:'sheets',t:'ใบงานนักเรียน',d:'แยกตามวิชาและระดับชั้น',c:'#2d4bff',n:()=>A.pub('sheets').length},
-  {id:'student',t:'ข้อมูลนักเรียน',d:'กรอกข้อมูลและปักหมุดบ้าน',c:'#ff6b4a',n:null},
   {id:'lab',t:'ห้องทดลอง',d:'แบบจำลองให้กดเล่นเรียนรู้',c:'#0f1222',n:()=>A.sims.length+A.pub('labs').length},
   {id:'activities',t:'ภาพกิจกรรม',d:'บรรยากาศการเรียนรู้',c:'#e0457b',n:()=>A.pub('activities').length},
-  {id:'research',t:'งานวิจัยในชั้นเรียน',d:'ปัญหา วิธีแก้ และผลลัพธ์',c:'#00a88f',n:()=>A.pub('research').length},
   {id:'works',t:'ผลงานครู',d:'เกียรติบัตรและรางวัล',c:'#7b4dff',n:()=>A.pub('works').length}];
 const arrow='<span class="go"><svg width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9h10M10 5l4 4-4 4"/></svg></span>';
 let root=null,hero=null,move=null;
@@ -32,7 +30,7 @@ mount(sec){
         <span class="pill"><i></i><span data-h="school">ยินดีต้อนรับสู่ห้องเรียน</span></span>
         <h1 data-h="name">ห้องเรียนออนไลน์</h1>
         <p class="tw">พื้นที่เรียนรู้สำหรับ <span data-tw></span></p>
-        <p class="bio" data-h="bio">รวมใบงาน งานวิจัย และแบบจำลองให้ลองเล่น เรียนได้ทุกที่ทุกเวลา</p>
+        <p class="bio" data-h="bio">รวมใบงาน ผลงาน ภาพกิจกรรม และแบบจำลองให้ลองเล่น เรียนได้ทุกที่ทุกเวลา</p>
         <div class="acts"><a class="btn lime" href="#sheets">เลือกใบงาน</a><a class="btn ghost" href="#lab">เข้าห้องทดลอง</a></div>
         <p class="samp" data-h="sample" hidden>ข้อมูลที่เห็นตอนนี้เป็นตัวอย่าง แก้ไขได้ที่หลังบ้าน</p>
       </div>
@@ -44,7 +42,7 @@ mount(sec){
         <svg class="sh" data-d="-18" style="inset-inline-end:14%;bottom:4%;width:16%" viewBox="0 0 40 40"><path d="M20 3l17 32H3z" fill="none" stroke="#d4ff3a" stroke-width="4" stroke-linejoin="round"/></svg>
         <div class="sh" data-d="-26" style="inset-inline-end:-2%;top:30%"><div class="glass float"><b data-count="0" data-n="sheets">0</b><span>ใบงาน</span></div></div>
         <div class="sh" data-d="30" style="inset-inline-start:-2%;top:6%"><div class="glass float" style="animation-delay:-2s"><b data-count="0" data-n="lab">0</b><span>แบบจำลอง</span></div></div>
-        <div class="sh" data-d="-14" style="inset-inline-end:22%;bottom:22%"><div class="glass float" style="animation-delay:-4s"><b data-count="0" data-n="research">0</b><span>งานวิจัย</span></div></div>
+        <div class="sh" data-d="-14" style="inset-inline-end:22%;bottom:22%"><div class="glass float" style="animation-delay:-4s"><b data-count="0" data-n="activities">0</b><span>อัลบั้มภาพ</span></div></div>
       </div>
     </div>
   </div>
@@ -70,7 +68,7 @@ mount(sec){
     <div><span class="tag s" style="--c:var(--coral)">เกี่ยวกับครู</span><h2 style="margin:10px 0 6px" data-h="name2">ครูประจำห้องเรียน</h2><p class="muted" data-h="role"></p><p data-h="bio2" style="max-width:62ch"></p><p class="muted" data-h="contact"></p></div>
   </div></div>`;
   hero=sec.querySelector('.hero');
-  A.fx.type(sec.querySelector('[data-tw]'),['ใบงานทุกวิชา','แบบจำลองให้ลองเล่น','งานวิจัยในชั้นเรียน','นักเรียนทุกคน']);
+  A.fx.type(sec.querySelector('[data-tw]'),['ใบงานทุกวิชา','แบบจำลองให้ลองเล่น','ภาพกิจกรรม','นักเรียนทุกคน']);
   const shapes=[...sec.querySelectorAll('.stage .sh')];
   move=e=>{const b=hero.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
     hero.style.setProperty('--mx',x*100+'%');hero.style.setProperty('--my',y*100+'%');

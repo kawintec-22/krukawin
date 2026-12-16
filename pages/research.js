@@ -25,7 +25,7 @@ A.RES_STATUS=STATUS;
 
 const block=(t,v)=>v?`<dt>${t}</dt><dd>${esc(v)}</dd>`:'';
 A.page('research',A.library({
-  label:'งานวิจัย',coll:'research',color:'#00a88f',view:'rows',
+  label:'งานวิจัย',nav:false,coll:'research',color:'#00a88f',view:'rows',
   title:'งานวิจัยในชั้นเรียน',sub:'บันทึกปัญหา วิธีแก้ และผลที่เกิดกับผู้เรียน เพื่อพัฒนาการสอนอย่างต่อเนื่อง',
   ph:'ค้นหาชื่องานวิจัย นวัตกรรม หรือกลุ่มเป้าหมาย…',searchKeys:['title','tool','target','problem','result'],
   filters:[
@@ -41,4 +41,5 @@ A.page('research',A.library({
     <details><summary>อ่านรายละเอียด</summary><dl>${block('กลุ่มเป้าหมาย',r.target)}${block('ปัญหาและความเป็นมา',r.problem)}${block('วัตถุประสงค์',r.objective)}${block('วิธีดำเนินการ',r.method)}${block('ผลการวิจัย',r.result)}</dl></details>
     <div>${A.fileBtn(r,'เปิดรายงานวิจัย')}</div></article>`}
 }));
+A.pages.research.adminOnly=true;              // เห็นได้เฉพาะผู้ดูแล (เมนูอยู่ในหลังบ้าน)
 }

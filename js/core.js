@@ -314,7 +314,7 @@ const palIndex=()=>{
   const add=(c,tag,sub)=>A.pub(c).forEach(r=>L.push({t:r.title||'',s:tag,sub:sub(r),h:A.href(r)||'#'+c,ext:!!A.href(r)}));
   add('sheets','ใบงาน',r=>[r.grade,r.subject].filter(Boolean).join(' · '));
   add('works','ผลงาน',r=>r.cat||'');
-  add('research','งานวิจัย',r=>[r.year,r.subject].filter(Boolean).join(' · '));
+  if(A.canEdit)add('research','งานวิจัย',r=>[r.year,r.subject].filter(Boolean).join(' · '));
   A.pub('activities').forEach(r=>L.push({t:r.title||'',s:'ภาพกิจกรรม',sub:[A.fmtDate(r.date),r.place].filter(Boolean).join(' · '),h:'#activities'}));
   A.sims.forEach(s=>L.push({t:s.title,s:'แบบจำลอง',sub:s.subject,h:'#lab',sim:s.id}));
   A.pub('labs').forEach(r=>L.push({t:r.title,s:'แบบจำลอง',sub:r.subject||'',h:A.isHttps(r.link)?r.link:'#lab',ext:A.isHttps(r.link)}));

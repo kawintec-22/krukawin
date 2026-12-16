@@ -17,7 +17,7 @@ function paintChrome(){
   $('#fContact').textContent=[p.email,p.tel].filter(Boolean).join(' · ');
 }
 function route(){
-  const h=location.hash.slice(1),id=A.pages[h]?h:'home';
+  const h=location.hash.slice(1),id=A.pages[h]&&!(A.pages[h].adminOnly&&A.canEdit===false)?h:'home';
   try{cur?.unmount?.()}catch(e){console.error(e)}
   curId=id;cur=A.pages[id];
   const main=$('#app');main.innerHTML='';
@@ -31,7 +31,7 @@ function route(){
 }
 let raf=0;
 A.onData(()=>{});
-const refresh=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{paintChrome();if(cur){try{cur.update?.()}catch(e){console.error(e)}A.fx.all($('#app'))}})};
+const refresh=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(cur?.adminOnly&&A.canEdit===false){location.hash='home';return}paintChrome();if(cur){try{cur.update?.()}catch(e){console.error(e)}A.fx.all($('#app'))}})};
 A.refresh=refresh;
 /* ปุ่มเข้าสู่ระบบ / ออกจากระบบ */
 function authButton(){
@@ -61,10 +61,11 @@ buildNav();route();
   const fail=()=>{clearTimeout(tm);A.note('โหลดข้อมูลบางส่วนไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง')};
   const list=c=>db.collection(c).onSnapshot(s=>{A.S[c]=s.docs.map(x=>({...x.data(),id:x.id}));ok(s);refresh()},fail);
   db.doc('site/profile').onSnapshot(s=>{A.S.profile=s.exists?{...s.data()}:{};ok(s);refresh()},fail);
-  ['works','sheets','research','labs'].forEach(list);
+  ['works','sheets','labs'].forEach(list);
   db.collection('activities').onSnapshot(s=>{A.S.activities=s.docs.map(x=>({...x.data(),id:x.id}));refresh()},e=>console.warn('activities: อัปเดตกฎ firestore.rules เพื่อเปิดเมนูภาพกิจกรรม',e));
   A.uid=user&&user.id?await user.id().catch(()=>null):null;refresh();
   if(A.canEdit){
+    list('research');
     db.collection('students').onSnapshot(s=>{A.S.students=s.docs.map(x=>({...x.data(),id:x.id}));refresh()},()=>{});
     db.collection('intake').onSnapshot(s=>{A.S.intake=s.docs.map(x=>({...x.data(),id:x.id}));refresh()},()=>{});
     db.doc('admin/config').onSnapshot(s=>{A.S.config=s.exists?{...s.data()}:{};A.S.configLoaded=!s.metadata.fromCache||s.exists;refresh()},()=>{A.S.configLoaded=true;refresh()});
