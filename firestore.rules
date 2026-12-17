@@ -18,6 +18,8 @@ service cloud.firestore {
     match /activities/{id} { allow read: if true; allow write: if isAdmin(); }
     match /notices/{id}  { allow read: if true; allow write: if isAdmin(); }
     match /videos/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /points/{id}   { allow read: if true; allow write: if isAdmin(); }   // แต้มความดี: ชื่อเล่น + แต้ม
+    match /pointlog/{id} { allow read, write: if isAdmin(); }
 
     // สถิติผู้เข้าชม: ทุกคนอ่านได้ เพิ่มได้ทีละ 1 เท่านั้น
     match /stats/{id} {

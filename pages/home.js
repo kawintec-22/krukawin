@@ -67,6 +67,8 @@ mount(sec){
     <div><div class="hd" data-rv><h2 style="font-size:28px">ผลงานครู</h2><a class="btn ghost sm" href="#works">ทั้งหมด</a></div><div class="grid" data-works style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div></div>
   </div></div>
 
+  <section class="arena" id="points" data-points hidden></section>
+
   <div class="sec alt"><div class="wrap prof" data-rv>
     <div class="ph" data-pphoto><span>ครู</span></div>
     <div><span class="tag s" style="--c:var(--coral)">เกี่ยวกับครู</span><h2 style="margin:10px 0 6px" data-h="name2">ครูประจำห้องเรียน</h2><p class="muted" data-h="role"></p><p data-h="bio2" style="max-width:62ch"></p><p class="muted" data-h="contact"></p></div>
@@ -99,6 +101,7 @@ update(){
   const latest=[...S.map(r=>({...r,_k:'ใบงาน',_c:A.scol(r.subject),_s:A.short(r.subject)}))].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,5);
   root.querySelector('[data-latest]').innerHTML=latest.map(r=>`<div class="row" style="--c:${r._c}"><span class="ico">${esc(r._s)}</span><div><h3>${esc(r.title)}</h3><p class="muted">${esc(r._k)} · ${esc(r.grade||r.cat||'')}</p></div>${A.fileBtn(r,'เปิด')}</div>`).join('')||'<div class="empty">ยังไม่มีรายการ</div>';
   A.noticesWidget?.(root.querySelector('[data-notices]'));
+  A.pointsWidget?.(root.querySelector('[data-points]'));
   root.querySelector('[data-works]').innerHTML=A.pub('works').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,2).map(A.workCard).join('')||'<div class="empty">ยังไม่มีผลงาน</div>';
 },
 unmount(){root=null}

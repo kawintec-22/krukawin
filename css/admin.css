@@ -98,3 +98,13 @@
 .vb i{display:block;background:var(--blue);border-radius:4px 4px 0 0;transition:height .6s}
 .vb:hover i{background:var(--coral)}
 .vb span{position:absolute;bottom:-20px;inset-inline:0;text-align:center;font-size:11px;color:var(--mute);white-space:nowrap}
+
+/* ----- แต้มความดี (หลังบ้าน) ----- */
+.ract .plus{background:#00a88f;border-color:#00a88f;color:#fff;font-weight:700;min-width:52px}
+.plog{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:360px;overflow:auto}
+.plog li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.plog small{margin-inline-start:auto}
+.lgk{min-width:44px;text-align:center;border-radius:8px;padding:1px 6px;font-weight:700;font-size:13px;background:#e6f7f4;color:#00806d}
+.lgk.undo{background:#fdeaea;color:#c0392b}.lgk.redeem{background:#fff2e0;color:#b35c00}.lgk.reset{background:var(--alt);color:var(--mute)}
+.rpick{display:grid;gap:8px}
+.ptools select{min-height:44px}

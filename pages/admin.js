@@ -6,7 +6,7 @@
    ========================================================= */
 {
 const A=App,esc=A.esc,$=A.$;
-const TAB_ORDER=['overview','notices','students','sheets','videos','works','activities','research','labs','profile','settings'];
+const TAB_ORDER=['overview','notices','students','points','sheets','videos','works','activities','research','labs','profile','settings'];
 A.forms=new Map();                 // ฟอร์มที่กำลังเปิด -> ข้อมูลสำหรับบันทึก
 let root=null,tab='overview',tabObj=null,fails=0,lockUntil=0,memOK='';
 

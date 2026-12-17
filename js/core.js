@@ -9,7 +9,7 @@
 window.App = (() => {
 const A = {
   pages:{}, order:[], schema:{}, sims:[], adminTabs:{}, adminOrder:[],
-  S:{profile:{}, config:{}, works:[], sheets:[], exams:[], research:[], labs:[], activities:[], notices:[], videos:[], students:[], intake:[], mine:null},
+  S:{profile:{}, config:{}, works:[], sheets:[], exams:[], research:[], labs:[], activities:[], notices:[], videos:[], points:[], pointlog:[], pointsCfg:{}, students:[], intake:[], mine:null},
   db:null, assets:null, mcp:null, user:null, canEdit:null
 };
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];

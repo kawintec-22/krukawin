@@ -18,6 +18,7 @@ function paintChrome(){
 }
 function route(){
   const h=location.hash.slice(1),id=A.pages[h]&&!(A.pages[h].adminOnly&&A.canEdit===false)?h:'home';
+  if(!$('#ov').hidden)A.closeModal();
   try{cur?.unmount?.()}catch(e){console.error(e)}
   curId=id;cur=A.pages[id];
   const main=$('#app');main.innerHTML='';
@@ -63,11 +64,13 @@ buildNav();route();
   db.doc('site/profile').onSnapshot(s=>{A.S.profile=s.exists?{...s.data()}:{};ok(s);refresh()},fail);
   ['works','sheets','labs'].forEach(list);
   const quiet=c=>db.collection(c).onSnapshot(s=>{A.S[c]=s.docs.map(x=>({...x.data(),id:x.id}));if(c==='notices'&&!s.metadata.fromCache)A.cleanNotices?.();refresh()},e=>console.warn(c+': อัปเดตกฎใน firestore.rules',e));
-  ['activities','notices','videos'].forEach(quiet);
+  ['activities','notices','videos','points'].forEach(quiet);
+  db.doc('site/points').onSnapshot(s=>{A.S.pointsCfg=s.exists?{...s.data()}:{};refresh()},()=>{});
   A.uid=user&&user.id?await user.id().catch(()=>null):null;refresh();
   if(A.canEdit){
     list('research');
-    db.collection('students').onSnapshot(s=>{A.S.students=s.docs.map(x=>({...x.data(),id:x.id}));refresh()},()=>{});
+    db.collection('students').onSnapshot(s=>{A.S.students=s.docs.map(x=>({...x.data(),id:x.id}));if(!s.metadata.fromCache)A.S.studentsLoaded=true;refresh()},()=>{});
+    db.collection('pointlog').orderBy('at','desc').limit(50).onSnapshot(s=>{A.S.pointlog=s.docs.map(x=>({...x.data(),id:x.id}));refresh()},()=>{});
     db.collection('intake').onSnapshot(s=>{A.S.intake=s.docs.map(x=>({...x.data(),id:x.id}));refresh()},()=>{});
     db.doc('admin/config').onSnapshot(s=>{A.S.config=s.exists?{...s.data()}:{};A.S.configLoaded=!s.metadata.fromCache||s.exists;refresh()},()=>{A.S.configLoaded=true;refresh()});
   }
