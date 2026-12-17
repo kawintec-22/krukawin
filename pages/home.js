@@ -67,7 +67,7 @@ mount(sec){
     <div><div class="hd" data-rv><h2 style="font-size:28px">ผลงานครู</h2><a class="btn ghost sm" href="#works">ทั้งหมด</a></div><div class="grid" data-works style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"></div></div>
   </div></div>
 
-  <section class="arena" id="points" data-points hidden></section>
+  <section class="arena" id="pointsboard" data-points></section>
 
   <div class="sec alt"><div class="wrap prof" data-rv>
     <div class="ph" data-pphoto><span>ครู</span></div>

@@ -69,7 +69,7 @@ buildNav();route();
   A.uid=user&&user.id?await user.id().catch(()=>null):null;refresh();
   if(A.canEdit){
     list('research');
-    db.collection('students').onSnapshot(s=>{A.S.students=s.docs.map(x=>({...x.data(),id:x.id}));if(!s.metadata.fromCache)A.S.studentsLoaded=true;refresh()},()=>{});
+    db.collection('students').onSnapshot(s=>{A.S.students=s.docs.map(x=>({...x.data(),id:x.id}));if(!s.metadata.fromCache){A.S.studentsLoaded=true;A.pointsSync?.()}refresh()},()=>{});
     db.collection('pointlog').orderBy('at','desc').limit(50).onSnapshot(s=>{A.S.pointlog=s.docs.map(x=>({...x.data(),id:x.id}));refresh()},()=>{});
     db.collection('intake').onSnapshot(s=>{A.S.intake=s.docs.map(x=>({...x.data(),id:x.id}));refresh()},()=>{});
     db.doc('admin/config').onSnapshot(s=>{A.S.config=s.exists?{...s.data()}:{};A.S.configLoaded=!s.metadata.fromCache||s.exists;refresh()},()=>{A.S.configLoaded=true;refresh()});

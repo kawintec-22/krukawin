@@ -216,3 +216,10 @@
 .arnote{margin:20px 0 0;font-size:14px;color:#aab0e0}
 @media(max-width:700px){.lane{grid-template-columns:30px 40px minmax(0,1fr) 60px;grid-template-areas:"r a w s" "t t t t"}.lane .rk{grid-area:r}.lane .pav{grid-area:a}.lane .who{grid-area:w}.lane .score{grid-area:s}.lane .track{grid-area:t}.pod.r1 .step{height:90px}.pod.r2 .step{height:64px}.pod.r3 .step{height:48px}.pav.lg{width:60px;height:60px;font-size:24px}}
 @media (prefers-reduced-motion:reduce){.lane .fill{width:var(--w)!important}}
+.pfind{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 14px}
+.pfind label{font-family:Prompt,sans-serif;font-weight:600}
+.pfind input{flex:1 1 200px;min-height:44px;border-radius:12px;border:0;padding:0 14px;font-size:16px;background:#fff;color:#0f1222}
+.pfind span{color:#d4ff3a;font-weight:600}
+.lane.me{background:rgba(212,255,58,.18);border-color:#d4ff3a;box-shadow:0 0 0 2px #d4ff3a,0 0 24px rgba(212,255,58,.35)}
+.pempty{padding:40px 20px;text-align:center;border:2px dashed rgba(255,255,255,.25);border-radius:20px;color:#cfd4ff;font-size:18px}
+.page-arena{min-height:calc(100vh - 68px)}

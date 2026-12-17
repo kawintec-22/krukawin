@@ -24,28 +24,52 @@ const SVG={
   gift:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="12" width="24" height="16" rx="3" fill="#ff6b4a"/><rect x="3" y="8" width="26" height="6" rx="2" fill="#ff8a6e"/><path d="M14 8h4v20h-4z" fill="#ffd84d"/><path d="M16 8c-3-6-9-4-7-1 1 2 7 1 7 1zm0 0c3-6 9-4 7-1-1 2-7 1-7 1z" fill="#ffd84d"/></svg>'
 };
 
-/* ---------- หน้าแรก: สนามสะสมแต้ม ---------- */
+/* ---------- สนามสะสมแต้ม (หน้าแรก และเมนู แต้มความดี) ---------- */
+let findQ='';
 A.pointsWidget=box=>{
   if(!box)return;
+  box.hidden=false;
+  if(!box.dataset.ready){box.dataset.ready=1;
+    box.innerHTML=`<div class="wrap"><div data-pwb></div>
+      <div class="pfind"><label for="pf-${box.id||'x'}">หาแต้มของฉัน</label><input id="pf-${box.id||'x'}" type="search" data-pfind placeholder="พิมพ์ชื่อเล่น เช่น มิว" autocomplete="off"><span data-pfout></span></div>
+      <div data-pwl></div></div>`;
+    box.querySelector('[data-pfind]').addEventListener('input',e=>{findQ=e.target.value.trim();mark(box,true)});
+  }
   const P=ranked(),C=cfg();
-  if(!P.length){box.hidden=true;return}box.hidden=false;
+  const head=box.querySelector('[data-pwb]'),body=box.querySelector('[data-pwl]');
+  if(!P.length){
+    head.innerHTML=`<div class="arh"><div class="tro">${SVG.trophy}</div><div><span class="pill"><i></i>${esc(C.term||'ภาคเรียนนี้')}</span><h2>สนามสะสมแต้มความดี</h2><p>ทำความดีหรือจิตอาสา 1 ครั้ง = 1 แต้ม สะสมให้ถึงเป้า แลกรางวัลได้!</p></div></div>`;
+    body.innerHTML='<div class="pempty">ยังไม่มีรายชื่อผู้เข้าร่วม ครูกำลังเตรียมรายชื่อ เร็ว ๆ นี้!</div>';box.querySelector('.pfind').hidden=true;return}
+  box.querySelector('.pfind').hidden=false;
   const costs=C.rewards.map(r=>+r.cost);
   const max=Math.max(10,...costs,...P.map(p=>p.points||0));
   const top=P.slice(0,3),order=[top[1],top[0],top[2]].filter(Boolean);
   const last=[...P].filter(p=>p.lastAt&&p.lastDelta>0).sort((a,b)=>b.lastAt-a.lastAt).slice(0,4);
-  box.innerHTML=`<div class="wrap">
+  head.innerHTML=`
     <div class="arh"><div class="tro">${SVG.trophy}</div><div><span class="pill"><i></i>${esc(C.term||'ภาคเรียนนี้')}</span><h2>สนามสะสมแต้มความดี</h2><p>ทำความดีหรือจิตอาสา 1 ครั้ง = 1 แต้ม สะสมให้ถึงเป้า แลกรางวัลได้!</p></div></div>
     ${last.length?`<div class="cheer">${last.map(p=>`<span>${avatar(p,'xs')}<b>${esc(p.nick)}</b> +${p.lastDelta} ${esc(p.lastReason||'')} <small>${ago(p.lastAt)}</small></span>`).join('')}</div>`:''}
-    <div class="podium">${order.map(p=>{const r=P.indexOf(p)+1;return `<div class="pod r${r}" data-rv>${r===1?SVG.crown:''}${avatar(p,'lg')}<b>${esc(p.nick)}</b><span>${p.earned||0} แต้ม</span><div class="step"><em>${r}</em></div></div>`}).join('')}</div>
+    <div class="podium">${order.map(p=>{const r=P.indexOf(p)+1;return `<div class="pod r${r}" data-rv>${r===1?SVG.crown:''}${avatar(p,'lg')}<b>${esc(p.nick)}</b><span>${p.earned||0} แต้ม</span><div class="step"><em>${r}</em></div></div>`}).join('')}</div>`;
+  body.innerHTML=`
     <div class="lanes">${P.map((p,i)=>{const lv=level(p.earned),pts=p.points||0,can=costs.some(c=>pts>=c);
-      return `<div class="lane" data-rv style="--w:${Math.min(100,pts/max*100)}%;--c:${COLORS[(p.color||0)%COLORS.length]}">
+      return `<div class="lane" data-rv data-nick="${esc(p.nick)}" data-rank="${i+1}" data-pts="${pts}" style="--w:${Math.min(100,pts/max*100)}%;--c:${COLORS[(p.color||0)%COLORS.length]}">
         <span class="rk ${i<3?'m'+(i+1):''}">${i+1}</span>${avatar(p)}
         <div class="who"><b>${esc(p.nick)}</b><small>Lv.${lv.n} ${lv.name}${lv.next?` · อีก ${lv.next-(p.earned||0)} แต้มเลื่อนขั้น`:''}</small></div>
         <div class="track"><div class="fill"><i></i></div>${costs.map(c=>`<span class="mk" style="left:${c/max*100}%" title="รางวัล ${c} แต้ม"></span>`).join('')}</div>
         <div class="score"><b>${pts}</b><small>แต้ม</small>${can?'<span class="ready">แลกได้!</span>':''}</div></div>`}).join('')}</div>
     ${C.rewards.length?`<h3 class="rwh">ของรางวัล</h3><div class="rewards">${C.rewards.map(r=>`<div class="rw" data-rv>${SVG.gift}<b>${esc(r.name)}</b><span>ใช้ ${+r.cost} แต้ม</span></div>`).join('')}</div>`:''}
-    <p class="arnote">อันดับเรียงตามแต้มที่ทำได้ทั้งเทอม · หลอดแสดงแต้มคงเหลือที่ใช้แลกรางวัล · ขีดบนหลอด = จุดแลกรางวัล</p></div>`;
+    <p class="arnote">อันดับเรียงตามแต้มที่ทำได้ทั้งเทอม · หลอดแสดงแต้มคงเหลือที่ใช้แลกรางวัล · ขีดบนหลอด = จุดแลกรางวัล</p>`;
+  mark(box,false);
 };
+function mark(box,scroll){
+  const q=findQ.toLowerCase(),L=[...box.querySelectorAll('.lane')],out=box.querySelector('[data-pfout]');
+  let hit=null;L.forEach(l=>{const on=!!q&&l.dataset.nick.toLowerCase().includes(q);l.classList.toggle('me',on);if(on&&!hit)hit=l});
+  if(out)out.textContent=!q?'':hit?`อยู่อันดับที่ ${hit.dataset.rank} · มี ${hit.dataset.pts} แต้ม`:'ไม่พบชื่อนี้';
+  if(hit&&scroll)hit.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+A.page('points',{label:'แต้มความดี',nav:true,
+  mount(sec){sec.innerHTML='<section class="arena page-arena" id="pointsboard-page" data-points></section>'},
+  update(){A.pointsWidget(document.querySelector('#pointsboard-page'))}
+});
 
 /* ---------- หลังบ้าน ---------- */
 let el=null,reason=REASONS[0],sel=new Set(),synced=false;
@@ -102,6 +126,7 @@ function draw(){
   const f=el.querySelector('[data-cfg]');
   if(!f.dataset.dirty){f.term.value=C.term;f.rewards.value=C.rewards.map(r=>`${r.name} | ${r.cost}`).join('\n')}
 }
+A.pointsSync=()=>{if(!synced&&A.canEdit&&A.S.studentsLoaded){synced=true;sync(false).catch(e=>console.warn(e))}};
 A.adminTab('points',{label:'แต้มความดี',count:()=>A.S.points.length,
   async mount(box){el=box;sel=new Set();
     box.innerHTML=`<div class="phd"><div><h2>แต้มความดี / จิตอาสา</h2><p class="muted" data-cnt></p></div>
