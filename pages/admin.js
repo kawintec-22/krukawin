@@ -6,7 +6,7 @@
    ========================================================= */
 {
 const A=App,esc=A.esc,$=A.$;
-const TAB_ORDER=['overview','notices','students','points','sheets','videos','works','activities','research','labs','profile','settings'];
+const TAB_ORDER=['overview','notices','showcase','students','points','sheets','videos','works','activities','research','labs','profile','settings'];
 A.forms=new Map();                 // ฟอร์มที่กำลังเปิด -> ข้อมูลสำหรับบันทึก
 let root=null,tab='overview',tabObj=null,fails=0,lockUntil=0,memOK='';
 
@@ -57,7 +57,7 @@ const crud=(coll,label)=>{
       });render()},
     update:render};
 };
-[['notices','ประกาศ / การบ้าน / กิจกรรม'],['sheets','ใบงานนักเรียน'],['videos','คลังวิดีโอสอน'],['works','ผลงานและเกียรติบัตร'],['activities','ภาพกิจกรรม'],['research','งานวิจัยในชั้นเรียน'],['labs','ลิงก์แบบจำลองภายนอก']].forEach(([c,l])=>A.adminTab(c,crud(c,l)));
+[['notices','ประกาศ / การบ้าน / กิจกรรม'],['showcase','ผลงานนักเรียน'],['sheets','ใบงานนักเรียน'],['videos','คลังวิดีโอสอน'],['works','ผลงานและเกียรติบัตร'],['activities','ภาพกิจกรรม'],['research','งานวิจัยในชั้นเรียน'],['labs','ลิงก์แบบจำลองภายนอก']].forEach(([c,l])=>A.adminTab(c,crud(c,l)));
 
 /* ---------- ภาพรวม ---------- */
 A.adminTab('overview',{label:'ภาพรวม',
@@ -130,7 +130,7 @@ A.adminTab('settings',{label:'ตั้งค่า',
   async mkdir(b){b.disabled=true;b.textContent='กำลังสร้าง…';
     try{const mk=async(t,p)=>{const r=await A.mcp.callTool('Google Drive','create_file',{title:t,contentMimeType:'application/vnd.google-apps.folder',...(p?{parentId:p}:{})});return r.payload};
       const root=await mk('ห้องเรียนออนไลน์ (ไฟล์เว็บไซต์)');const F={root:root.id,rootUrl:root.viewUrl};
-      for(const [k,t] of [['sheets','ใบงานนักเรียน'],['activities','ภาพกิจกรรม'],['works','ผลงานและเกียรติบัตร'],['research','งานวิจัยในชั้นเรียน']])F[k]=(await mk(t,root.id)).id;
+      for(const [k,t] of [['sheets','ใบงานนักเรียน'],['activities','ภาพกิจกรรม'],['showcase','ผลงานนักเรียน'],['works','ผลงานและเกียรติบัตร'],['research','งานวิจัยในชั้นเรียน']])F[k]=(await mk(t,root.id)).id;
       await A.db.doc('admin/config').set({...strip(A.S.config),folders:F});A.toast('สร้างโฟลเดอร์ใน Drive แล้ว')}catch(e){A.toast(A.errText(e));b.disabled=false;b.textContent='สร้างโฟลเดอร์ใหม่ใน Drive'}},
   update(){const b=this.box;if(!b)return;const F=A.S.config.folders;
     b.querySelector('[data-fd]').innerHTML=F?.root?`<p>ไฟล์ที่อัปโหลดจากหลังบ้านจะเข้าโฟลเดอร์ย่อยตามหมวด และเปิดให้ “ทุกคนที่มีลิงก์ดูได้” ทีละไฟล์</p>${A.isHttps(F.rootUrl)?`<a class="flink" href="${esc(F.rootUrl)}" target="_blank" rel="noopener">เปิดโฟลเดอร์ ห้องเรียนออนไลน์ ↗</a>`:''}<p class="muted">ข้อมูลและรูปนักเรียนไม่ถูกส่งเข้าโฟลเดอร์นี้</p>`

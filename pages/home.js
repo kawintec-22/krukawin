@@ -50,6 +50,8 @@ mount(sec){
   </div>
   <div class="ticker" aria-hidden="true"><div>${subj}${subj}</div></div>
 
+  <section class="showcase" id="showcase" data-showcase></section>
+
   <div class="sec" id="notices"><div class="wrap" data-notices></div></div>
 
   <div class="sec"><div class="wrap">
@@ -100,6 +102,7 @@ update(){
     return `<a href="#sheets" data-grade="${esc(g)}" class="${c?'':'zero'}" style="--w:${c/max*100}%"><b>${esc(g)}</b><span class="muted">${c} ใบงาน</span><i class="bar"></i></a>`}).join('');
   const latest=[...S.map(r=>({...r,_k:'ใบงาน',_c:A.scol(r.subject),_s:A.short(r.subject)}))].sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,5);
   root.querySelector('[data-latest]').innerHTML=latest.map(r=>`<div class="row" style="--c:${r._c}"><span class="ico">${esc(r._s)}</span><div><h3>${esc(r.title)}</h3><p class="muted">${esc(r._k)} · ${esc(r.grade||r.cat||'')}</p></div>${A.fileBtn(r,'เปิด')}</div>`).join('')||'<div class="empty">ยังไม่มีรายการ</div>';
+  A.showcaseWidget?.(root.querySelector('[data-showcase]'));
   A.noticesWidget?.(root.querySelector('[data-notices]'));
   A.pointsWidget?.(root.querySelector('[data-points]'));
   root.querySelector('[data-works]').innerHTML=A.pub('works').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,2).map(A.workCard).join('')||'<div class="empty">ยังไม่มีผลงาน</div>';

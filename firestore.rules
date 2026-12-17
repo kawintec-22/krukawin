@@ -18,6 +18,12 @@ service cloud.firestore {
     match /activities/{id} { allow read: if true; allow write: if isAdmin(); }
     match /notices/{id}  { allow read: if true; allow write: if isAdmin(); }
     match /videos/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /showcase/{id} {                       // ผลงานนักเรียน: ผู้ชมกดหัวใจได้ทีละ 1
+      allow read: if true;
+      allow write: if isAdmin();
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && request.resource.data.likes == resource.data.get('likes', 0) + 1;
+    }
     match /points/{id}   { allow read: if true; allow write: if isAdmin(); }   // แต้มความดี: ชื่อเล่น + แต้ม
     match /pointlog/{id} { allow read, write: if isAdmin(); }
 

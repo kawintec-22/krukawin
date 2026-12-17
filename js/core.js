@@ -9,7 +9,7 @@
 window.App = (() => {
 const A = {
   pages:{}, order:[], schema:{}, sims:[], adminTabs:{}, adminOrder:[],
-  S:{profile:{}, config:{}, works:[], sheets:[], exams:[], research:[], labs:[], activities:[], notices:[], videos:[], points:[], pointlog:[], pointsCfg:{}, students:[], intake:[], mine:null},
+  S:{profile:{}, config:{}, works:[], sheets:[], exams:[], research:[], labs:[], activities:[], notices:[], videos:[], showcase:[], points:[], pointlog:[], pointsCfg:{}, students:[], intake:[], mine:null},
   db:null, assets:null, mcp:null, user:null, canEdit:null
 };
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
@@ -217,7 +217,7 @@ A.drive={
       if(A.isHttps(s?.payload?.shareableLink))link=s.payload.shareableLink}catch(e){shared=false;console.warn(e)}
     return {driveId:f.id,link,fileType:type,shared};
   },
-  TITLES:{sheets:'ใบงานนักเรียน',works:'ผลงานและเกียรติบัตร',research:'งานวิจัยในชั้นเรียน',activities:'ภาพกิจกรรม'},
+  TITLES:{sheets:'ใบงานนักเรียน',works:'ผลงานและเกียรติบัตร',research:'งานวิจัยในชั้นเรียน',activities:'ภาพกิจกรรม',showcase:'ผลงานนักเรียน'},
   async folder(key){      // หาโฟลเดอร์ของหมวด ถ้ายังไม่มีให้สร้างในโฟลเดอร์หลัก
     const F=A.S.config.folders||{};if(F[key])return F[key];if(!F.root||!this.TITLES[key])return F.root;
     const r=await A.mcp.callTool(this.server,'create_file',{title:this.TITLES[key],contentMimeType:'application/vnd.google-apps.folder',parentId:F.root});
