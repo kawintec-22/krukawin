@@ -315,3 +315,6 @@
 
 .lbadges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .gtag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:#0f1222;color:#fff}
+
+.unitk{display:inline-block;background:#00a88f;color:#fff;padding:4px 14px;border-radius:12px;font-size:22px}
+.readout.snote b{display:inline;font-size:inherit;font-family:inherit;line-height:inherit}.readout.snote small{font-size:14.5px;line-height:1.7;display:block}

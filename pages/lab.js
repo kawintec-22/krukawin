@@ -66,6 +66,11 @@ const linkCard=(r,tag)=>`<article class="card lcard" data-rv>
   <div class="cb"><div class="lhead"><span class="lic" style="--c:${A.scol(room)}">${icon(room)}</span><span class="lbadges">${r.grade?`<span class="gtag">${esc(r.grade)}</span>`:''}${tag?`<span class="tag">${tag}</span>`:''}</span></div>
   <h3>${esc(r.title)}</h3>${r.desc?`<p class="muted">${esc(r.desc)}</p>`:''}
   <div class="act">${A.isHttps(r.link)?`<a class="btn sm" href="${esc(r.link)}" target="_blank" rel="noopener">เปิดสื่อ ↗</a>`:''}</div></div></article>`;
+const simCard=(s,i)=>`<button class="card simcard" data-sim="${esc(s.id)}" data-rv data-tilt>
+  ${A.cover({label:s.short||s.title,color:s.color,kind:['dots','grid','waves','tri'][i%4],badge:s.grade})}
+  <div class="cb"><h3>${esc(s.title)}</h3><p class="muted">${esc(s.desc)}</p><div class="act"><span class="btn sm">เริ่มเล่น</span></div></div></button>`;
+/* จัดกลุ่มแบบจำลองตามบทเรียน (s.unit) — ไม่มีบทจะอยู่กลุ่ม "แบบจำลองให้ลองเล่น" */
+const groups=L=>{const m=new Map();L.forEach(s=>{const k=s.unit||'';if(!m.has(k))m.set(k,[]);m.get(k).push(s)});return [...m.entries()].sort((a,b)=>(a[0]?0:1)-(b[0]?0:1)||a[0].localeCompare(b[0],'th'))};
 function render(){
   try{cleanup?.()}catch{}cleanup=null;if(!root)return;
   const sim=A.sims.find(s=>s.id===open);
@@ -82,9 +87,7 @@ function render(){
     root.innerHTML=`<div class="band roomband" style="--bc:${c}">${deco}<div class="wrap"><button class="btn sm roomback" data-home>← ห้องวิชาทั้งหมด</button>
       <div class="roomt"><span class="bigic">${icon(room)}</span><div><h1>ห้อง${esc(room)}</h1><p>${esc(BLURB[room]||'')} · ${sims.length+links.length+sug.length} สื่อ</p></div></div></div></div>
       <div class="wrap sec" style="padding-top:28px">
-      ${sims.length?`<h2 class="rh">แบบจำลองให้ลองเล่น</h2><div class="grid">${sims.map((s,i)=>`<button class="card simcard" data-sim="${esc(s.id)}" data-rv data-tilt>
-        ${A.cover({label:s.short||s.title,color:s.color,kind:['dots','grid','waves','tri'][i%4],badge:s.grade})}
-        <div class="cb"><h3>${esc(s.title)}</h3><p class="muted">${esc(s.desc)}</p><div class="act"><span class="btn sm">เริ่มเล่น</span></div></div></button>`).join('')}</div>`:''}
+      ${groups(sims).map(([u,L])=>`<h2 class="rh">${u?`<span class="unitk">${esc(u)}</span>`:'แบบจำลองให้ลองเล่น'}</h2>${u?`<p class="muted" style="margin:-8px 0 14px">${L.length} แบบจำลอง · ${esc(L[0].grade||'')}</p>`:''}<div class="grid">${L.map((s,i)=>simCard(s,i)).join('')}</div>`).join('')}
       ${links.length?`<h2 class="rh">สื่อที่ครูเลือกให้</h2><div class="grid">${links.map(r=>linkCard(r,'')).join('')}</div>`:''}
       ${sug.length?`<h2 class="rh">ลิงก์แนะนำ</h2><div class="grid">${sug.map(r=>linkCard(r,'แนะนำ')).join('')}</div>`:''}
       ${!sims.length&&!links.length&&!sug.length?'<div class="empty">ห้องนี้ยังไม่มีสื่อ ครูกำลังเตรียมให้</div>':''}</div>`;
