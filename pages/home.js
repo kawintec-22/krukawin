@@ -14,7 +14,7 @@ const I={
   works:'<svg class="ti" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="17" r="10"/><path d="M16 25l-3 14 9-5 9 5-3-14M22 12l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z"/></svg>'};
 const AREAS=[
   {id:'sheets',t:'ใบงานนักเรียน',d:'แยกตามวิชาและระดับชั้น',c:'#2d4bff',n:()=>A.pub('sheets').length},
-  {id:'lab',t:'ห้องทดลอง',d:'แบบจำลองให้กดเล่นเรียนรู้',c:'#0f1222',n:()=>A.sims.length+A.pub('labs').length},
+  {id:'lab',t:'ห้องวิชา',d:'แบบจำลองและสื่อแยกตามวิชา',c:'#0f1222',n:()=>A.sims.length+A.pub('labs').length},
   {id:'videos',t:'วิดีโอสอน',d:'ดูซ้ำได้ทุกเมื่อ',c:'#ff0033',n:()=>A.pub('videos').length},
   {id:'activities',t:'ภาพกิจกรรม',d:'บรรยากาศการเรียนรู้',c:'#e0457b',n:()=>A.pub('activities').length},
   {id:'works',t:'ผลงานครู',d:'เกียรติบัตรและรางวัล',c:'#7b4dff',n:()=>A.pub('works').length}];
@@ -33,7 +33,7 @@ mount(sec){
         <h1 data-h="name">ห้องเรียนออนไลน์</h1>
         <p class="tw">พื้นที่เรียนรู้สำหรับ <span data-tw></span></p>
         <p class="bio" data-h="bio">รวมใบงาน ผลงาน ภาพกิจกรรม และแบบจำลองให้ลองเล่น เรียนได้ทุกที่ทุกเวลา</p>
-        <div class="acts"><a class="btn lime" href="#sheets">เลือกใบงาน</a><a class="btn ghost" href="#lab">เข้าห้องทดลอง</a></div>
+        <div class="acts"><a class="btn lime" href="#sheets">เลือกใบงาน</a><a class="btn ghost" href="#lab">เข้าห้องวิชา</a></div>
         <p class="samp" data-h="sample" hidden>ข้อมูลที่เห็นตอนนี้เป็นตัวอย่าง แก้ไขได้ที่หลังบ้าน</p>
       </div>
       <div class="stage" aria-hidden="true">
