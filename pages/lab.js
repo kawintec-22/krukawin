@@ -6,9 +6,10 @@
    ========================================================= */
 {
 const A=App,esc=A.esc;
-A.schema.labs={name:'ลิงก์',cols:[['title','ชื่อ'],['subject','ห้องวิชา']],fields:[
+A.schema.labs={name:'ลิงก์',cols:[['title','ชื่อ'],['subject','ห้องวิชา'],['grade','ชั้น']],fields:[
   {k:'title',l:'ชื่อสื่อ / แบบจำลอง',req:1,w:1},
   {k:'subject',l:'อยู่ในห้องวิชา',t:'select',o:A.SUBJECTS,req:1},
+  {k:'grade',l:'ระดับชั้นที่เหมาะ',t:'select',o:A.GRADES},
   {k:'link',l:'ลิงก์ (https://) เช่น PhET, GeoGebra, Scratch, Tinkercad',t:'url',req:1,w:1},
   {k:'desc',l:'คำอธิบาย / สิ่งที่ให้นักเรียนสังเกต',t:'textarea'},
   {k:'pub',l:'แสดงที่หน้าบ้าน',t:'check',def:true}]};
@@ -51,18 +52,18 @@ const BLURB={'ภาษาไทย':'อ่าน เขียน ฟัง พ
 /* ลิงก์แนะนำ (แสดงในห้องวิชาโดยอัตโนมัติ) */
 const SUGGEST={
   'วิทยาการคำนวณ':[
-    {title:'Scratch',link:'https://scratch.mit.edu/projects/editor/',desc:'ต่อบล็อกสร้างเกมและแอนิเมชันของตัวเอง'},
-    {title:'Blockly Games',link:'https://blockly.games/?lang=th',desc:'เกมฝึกคิดแบบโปรแกรมเมอร์ ภาษาไทย ไล่ระดับง่ายไปยาก'},
-    {title:'Code.org',link:'https://code.org/learn',desc:'บทเรียนเขียนโค้ดสั้น ๆ ทำจบได้ใน 1 ชั่วโมง'}],
+    {title:'Scratch',grade:'ป.4–ม.6',link:'https://scratch.mit.edu/projects/editor/',desc:'ต่อบล็อกสร้างเกมและแอนิเมชันของตัวเอง'},
+    {title:'Blockly Games',grade:'ป.3–ม.3',link:'https://blockly.games/?lang=th',desc:'เกมฝึกคิดแบบโปรแกรมเมอร์ ภาษาไทย ไล่ระดับง่ายไปยาก'},
+    {title:'Code.org',grade:'ป.1–ม.6',link:'https://code.org/learn',desc:'บทเรียนเขียนโค้ดสั้น ๆ ทำจบได้ใน 1 ชั่วโมง'}],
   'หุ่นยนต์':[
-    {title:'Tinkercad Circuits',link:'https://www.tinkercad.com/circuits',desc:'ต่อวงจรและเขียนโปรแกรมบอร์ด Arduino เสมือนจริง'},
-    {title:'Open Roberta Lab',link:'https://lab.open-roberta.org/',desc:'เขียนโปรแกรมสั่งหุ่นยนต์จำลองด้วยบล็อก'},
-    {title:'mBlock',link:'https://ide.mblock.cc/',desc:'เขียนโปรแกรมหุ่นยนต์ mBot และบอร์ดต่าง ๆ'}]};
+    {title:'Tinkercad Circuits',grade:'ม.1–ม.6',link:'https://www.tinkercad.com/circuits',desc:'ต่อวงจรและเขียนโปรแกรมบอร์ด Arduino เสมือนจริง'},
+    {title:'Open Roberta Lab',grade:'ป.4–ม.6',link:'https://lab.open-roberta.org/',desc:'เขียนโปรแกรมสั่งหุ่นยนต์จำลองด้วยบล็อก'},
+    {title:'mBlock',grade:'ป.4–ม.6',link:'https://ide.mblock.cc/',desc:'เขียนโปรแกรมหุ่นยนต์ mBot และบอร์ดต่าง ๆ'}]};
 let root=null,open=null,room='',cleanup=null;
 const deco=`<div class="deco" aria-hidden="true"><span style="width:260px;height:260px;border:2px solid rgba(212,255,58,.5);inset-inline-end:-80px;top:-90px"></span><span style="width:70px;height:70px;background:var(--coral);inset-inline-end:22%;bottom:-24px"></span><span style="width:18px;height:18px;background:var(--lime);inset-inline-end:12%;top:30%"></span></div>`;
 const roomItems=s=>({sims:A.sims.filter(x=>x.subject===s),links:A.pub('labs').filter(r=>r.subject===s),sug:SUGGEST[s]||[]});
 const linkCard=(r,tag)=>`<article class="card lcard" data-rv>
-  <div class="cb"><div class="lhead"><span class="lic" style="--c:${A.scol(room)}">${icon(room)}</span>${tag?`<span class="tag">${tag}</span>`:''}</div>
+  <div class="cb"><div class="lhead"><span class="lic" style="--c:${A.scol(room)}">${icon(room)}</span><span class="lbadges">${r.grade?`<span class="gtag">${esc(r.grade)}</span>`:''}${tag?`<span class="tag">${tag}</span>`:''}</span></div>
   <h3>${esc(r.title)}</h3>${r.desc?`<p class="muted">${esc(r.desc)}</p>`:''}
   <div class="act">${A.isHttps(r.link)?`<a class="btn sm" href="${esc(r.link)}" target="_blank" rel="noopener">เปิดสื่อ ↗</a>`:''}</div></div></article>`;
 function render(){
@@ -82,7 +83,7 @@ function render(){
       <div class="roomt"><span class="bigic">${icon(room)}</span><div><h1>ห้อง${esc(room)}</h1><p>${esc(BLURB[room]||'')} · ${sims.length+links.length+sug.length} สื่อ</p></div></div></div></div>
       <div class="wrap sec" style="padding-top:28px">
       ${sims.length?`<h2 class="rh">แบบจำลองให้ลองเล่น</h2><div class="grid">${sims.map((s,i)=>`<button class="card simcard" data-sim="${esc(s.id)}" data-rv data-tilt>
-        ${A.cover({label:s.short||s.title,color:s.color,kind:['dots','grid','waves','tri'][i%4]})}
+        ${A.cover({label:s.short||s.title,color:s.color,kind:['dots','grid','waves','tri'][i%4],badge:s.grade})}
         <div class="cb"><h3>${esc(s.title)}</h3><p class="muted">${esc(s.desc)}</p><div class="act"><span class="btn sm">เริ่มเล่น</span></div></div></button>`).join('')}</div>`:''}
       ${links.length?`<h2 class="rh">สื่อที่ครูเลือกให้</h2><div class="grid">${links.map(r=>linkCard(r,'')).join('')}</div>`:''}
       ${sug.length?`<h2 class="rh">ลิงก์แนะนำ</h2><div class="grid">${sug.map(r=>linkCard(r,'แนะนำ')).join('')}</div>`:''}
